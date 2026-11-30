@@ -1,6 +1,6 @@
-/* Daruma N3 v6.21 - service worker: keeps a copy of the app so the installed app opens fast, even without network.
+/* Daruma N3 v6.22 - service worker: keeps a copy of the app so the installed app opens fast, even without network.
    Learning data never passes through here: the app sends it straight to the group's server. */
-const V = 'daruma-v6.21', FONTS = 'daruma-fonts', AUD = 'daruma-audio';
+const V = 'daruma-v6.22', FONTS = 'daruma-fonts', AUD = 'daruma-audio';
 const BASE = new URL('./', self.location).pathname;
 const CORE = ["index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 const isPage = u => u.origin === self.location.origin && (u.pathname === BASE || u.pathname === BASE + 'index.html');
@@ -8,7 +8,10 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(p => new Request(p, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('daruma-v') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('daruma-v') && k !== V).map(k => caches.delete(k))))
+    // v6.22: drop clips of an older set of recordings (a new voice gets a new folder)
+    .then(() => caches.open(AUD)).then(c => c.keys().then(rs => Promise.all(rs.filter(r => !new URL(r.url).pathname.startsWith(BASE + 'audio/2/')).map(r => c.delete(r)))))
+    .catch(() => null).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
