@@ -1,6 +1,6 @@
-/* Daruma N3 v6.20 - service worker: keeps a copy of the app so the installed app opens fast, even without network.
+/* Daruma N3 v6.21 - service worker: keeps a copy of the app so the installed app opens fast, even without network.
    Learning data never passes through here: the app sends it straight to the group's server. */
-const V = 'daruma-v6.20', FONTS = 'daruma-fonts';
+const V = 'daruma-v6.21', FONTS = 'daruma-fonts', AUD = 'daruma-audio';
 const BASE = new URL('./', self.location).pathname;
 const CORE = ["index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 const isPage = u => u.origin === self.location.origin && (u.pathname === BASE || u.pathname === BASE + 'index.html');
@@ -23,6 +23,11 @@ self.addEventListener('fetch', e => {
       let done = false; const fin = r => { if (!done) { done = true; ok(r); } };
       net.then(fin, () => fin(hit)); setTimeout(() => fin(hit), 4000);
     })));
+    return;
+  }
+  if (u.origin === self.location.origin && u.pathname.startsWith(BASE + 'audio/')) {
+    // v6.21: recorded pronunciation, kept once heard (a pack never changes; a new set of recordings gets a new folder)
+    e.respondWith(caches.open(AUD).then(c => c.match(req).then(hit => hit || fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; }))));
     return;
   }
   if (u.origin === self.location.origin) {
