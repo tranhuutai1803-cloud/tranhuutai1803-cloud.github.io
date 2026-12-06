@@ -11,7 +11,7 @@ Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riê
 - N3 · Đọc hiểu: học kèm sách Shinkanzen Master N3 読解, 72 bài (bài đọc và câu hỏi ở trong sách): từ vựng, ngữ pháp, đáp án, giải thích từng phương án, tóm tắt, điểm then chốt.
 - N3 · Ngữ pháp: 110 mẫu Mimikara N3 + kính ngữ + 34 mẫu bổ sung, xếp thêm thành 12 bài và 8 bài ôn theo dàn bài Shinkanzen N3.
 - Flashcard lặp lại ngắt quãng: lật thẻ rồi chấm Quên · Khó · Nhớ · Dễ (hoặc Đã biết); tự chọn nội dung mặt trước và mặt sau của thẻ. Thẻ chữ Hán, Hán Việt từng chữ, xem ngẫu nhiên, trắc nghiệm từ vựng và ngữ pháp, tra cứu nhanh.
-- Học tốc độ: cách học từ mới thứ hai, bên cạnh flashcard. Học từng phần 10 từ (nhìn chữ Hán đoán cách đọc, nghe và đọc to 3 lần), đọc lại nhiều lượt trong ngày; từ đọc sai vào Sổ từ quên, luyện bằng Nối chữ; học xong, từ vào lịch ôn như thẻ thường.
+- Học tốc độ: cách học từ mới thứ hai, bên cạnh flashcard. Học từng phần 10 từ (nhìn chữ Hán đoán cách đọc, nghe và đọc to 3 lần), đọc lại nhiều lượt trong ngày; từ đọc sai vào Sổ từ quên, luyện bằng Nối chữ; học xong, từ vào lịch ôn như thẻ thường. Bảng Tất cả từ: che và hiện chữ theo cột, hàng, từng ô như lấy giấy che vở, có nút nghe từng từ.
 - Hình liên tưởng: mọi từ vựng có hình ghép từ biểu tượng và một câu liên tưởng (chữ Hán kèm furigana); mọi thẻ ngữ pháp có Mẹo ghi nhớ ngắn để nhớ mẫu và phân biệt mẫu dễ nhầm.
 - Phát âm: mọi từ, cụm từ, câu ví dụ và mẫu ngữ pháp có giọng ghi sẵn VOICEVOX:冥鳴ひまり (cách đọc đối chiếu với furigana); nghe được cả trên máy không có giọng tiếng Nhật.
 - Khách học ngay, tiến độ lưu trên máy. Thành viên nhóm đăng nhập (mã lớp, tên đăng nhập, mật khẩu) để đồng bộ giữa các máy.
@@ -19,4 +19,4 @@ Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riê
 
 Nội dung các bộ theo dàn bài Shinkanzen do nhóm tự biên soạn; chỉ dùng thứ tự bài của sách để tiện học song song.
 
-Phiên bản 1.1 · 2026-12-06
+Phiên bản 1.2 · 2026-12-07
