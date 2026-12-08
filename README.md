@@ -4,7 +4,7 @@ Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riê
 
 **Mở ứng dụng:** https://tranhuutai1803-cloud.github.io/
 
-- Thời khóa biểu mỗi ngày: ôn thẻ đến hạn, từ vựng mới, chữ Hán, ngữ pháp và đọc hiểu theo lịch của giáo trình bạn chọn; học xong một tiết có nút mở thẳng tiết kế tiếp; đếm ngược tới ngày thi JLPT.
+- Thời khóa biểu mỗi ngày: ôn thẻ đến hạn, từ vựng mới, chữ Hán, ngữ pháp và đọc hiểu theo lịch của giáo trình bạn chọn; học xong một tiết có nút mở thẳng tiết kế tiếp, xong cả ngày có Tổng kết hôm nay và việc của Ngày mai; đếm ngược tới ngày thi JLPT.
 - Chọn trình độ: bấm N4 hoặc N3 ở thanh bên (hoặc nút trình độ trên đầu trang khi dùng điện thoại); mỗi trình độ có kế hoạch, tiến độ và bộ thẻ riêng.
 - N4: 791 từ vựng chia 25 bài (thứ tự bài 26–50), 95 thẻ ngữ pháp có ví dụ; toàn bộ nội dung do nhóm tự biên soạn, chỉ dùng thứ tự các bài của giáo trình để tiện học song song.
 - N3 · Từ vựng: 880 từ Mimikara N3 (24 nhóm) + 281 từ N3 bổ sung, xếp thêm theo 21 chủ đề và 8 nhóm loại từ theo dàn bài Shinkanzen N3.
@@ -24,4 +24,4 @@ Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riê
 
 Nội dung các bộ theo dàn bài Shinkanzen do nhóm tự biên soạn; chỉ dùng thứ tự bài của sách để tiện học song song.
 
-Phiên bản 1.9 · 2026-12-09
+Phiên bản 2.0 · 2026-12-09
