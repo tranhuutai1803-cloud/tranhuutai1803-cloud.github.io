@@ -11,7 +11,7 @@ Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riê
 - N3 · Từ vựng: 880 từ Mimikara N3 (24 nhóm) + 281 từ N3 bổ sung, xếp thêm theo 21 chủ đề và 8 nhóm loại từ theo dàn bài Shinkanzen N3.
 - N3 · Đọc hiểu: học kèm sách Shinkanzen Master N3 読解, 72 bài (bài đọc và câu hỏi ở trong sách): từ vựng, ngữ pháp, đáp án, giải thích từng phương án, tóm tắt, điểm then chốt.
 - N3 · Ngữ pháp: 110 mẫu Mimikara N3 + kính ngữ + 34 mẫu bổ sung, xếp thêm thành 12 bài và 8 bài ôn theo dàn bài Shinkanzen N3.
-- Chữ Hán: 245 chữ N5–N4 (trình độ N4) và 367 chữ N3, chia bộ khoảng 15 chữ theo thứ tự từ vựng. Mỗi chữ có âm Hán Việt, nghĩa, âm On/Kun, thứ tự nét vẽ từng nét, chiết tự kèm hình và câu chuyện hình thành chữ, từ ví dụ có furigana và giọng đọc, chữ có cùng bộ phận; trên thẻ từ vựng bấm chữ Hán trong từ để mở chiết tự của chữ đó. Học chữ mới có kiểm tra nhanh sau mỗi 5 chữ; chữ đã học được ôn cùng các thẻ khác. Nét chữ: KanjiVG (Ulrich Apel, CC BY-SA 3.0); âm On/Kun: KANJIDIC2 (EDRDG, CC BY-SA 4.0).
+- Chữ Hán: 245 chữ N5–N4 (trình độ N4) và 367 chữ N3, chia bộ khoảng 15 chữ theo thứ tự từ vựng; thêm 463 chữ khác có trong từ vựng của giáo trình (284 chữ ở khóa N4, 346 chữ ở khóa N3) để mọi chữ Hán trên thẻ từ đều mở được. Mỗi chữ có âm Hán Việt, nghĩa, âm On/Kun, thứ tự nét vẽ từng nét, chiết tự kèm hình và câu chuyện hình thành chữ, từ ví dụ có furigana và giọng đọc, chữ có cùng bộ phận; trên thẻ từ vựng bấm chữ Hán trong từ để mở chiết tự của chữ đó. Học chữ mới có kiểm tra nhanh sau mỗi 5 chữ; chữ đã học được ôn cùng các thẻ khác. Nét chữ: KanjiVG (Ulrich Apel, CC BY-SA 3.0); âm On/Kun: KANJIDIC2 (EDRDG, CC BY-SA 4.0).
 - Vui học: điểm kinh nghiệm cho mọi việc học (3 điểm mỗi thẻ mới, 1 điểm mỗi câu trả lời), đẳng cấp 十級 → 一級 → 初段 → 十段, chuỗi ngày học (nghỉ 1 ngày mỗi tuần không bị đứt — chỉ nghỉ 2 ngày liền mới bắt đầu lại), 19 huy hiệu, Thử thách 60 giây (trả lời nhanh, đúng liền được nhân điểm), âm thanh và pháo giấy khi ăn mừng (tắt được ở Cài đặt).
 - Luyện nghe (Học › Nghe hiểu): mỗi lượt 10 câu từ các từ đã học, giọng đọc ghi sẵn: nghe chọn nghĩa, nghe chọn cách đọc (trường âm, っ, âm đục), nghe và gõ (app chỉ ra lỗi), nói đuổi (shadowing) cụm từ thường dùng; có nghe chậm.
 - Giao diện: Theo máy, Sáng, Tối, Navy ánh kim, Hoa anh đào, Trà xanh. Cài đặt có mục Phương pháp học giải thích các cách học trong app và nghiên cứu làm căn cứ.
@@ -25,4 +25,4 @@ Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riê
 
 Nội dung các bộ theo dàn bài Shinkanzen do nhóm tự biên soạn; chỉ dùng thứ tự bài của sách để tiện học song song.
 
-Phiên bản 2.4 · 2026-12-09
+Phiên bản 2.5 · 2026-12-09
