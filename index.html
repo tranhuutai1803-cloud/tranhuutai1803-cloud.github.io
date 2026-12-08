@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="google-site-verification" content="le9jQVmBJsoRbnAlUqIXqvBY6fw5QW9MPQTZ9NMIPzM">
 <link rel="manifest" href="manifest.webmanifest">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Daruma N3", "alternateName": ["Daruma N4", "N3 Nihongo Go", "MIMIKARA N3 Flashcard"], "url": "https://tranhuutai1803-cloud.github.io/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": ["vi", "ja"], "description": "Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riêng hai trình độ N4 và N3 (bấm chọn trình độ cần học). Thời khóa biểu mỗi ngày; N3 có 1.161 từ vựng và 164 thẻ ngữ pháp (theo Mimikara và dàn bài Shinkanzen), N4 có 791 từ vựng và 95 thẻ ngữ pháp xếp theo thứ tự 25 bài 26–50. Đọc hiểu N3 học kèm sách Shinkanzen (72 bài: từ vựng, ngữ pháp, đáp án và giải thích). Chọn giáo trình và số ngày để lên lịch học; flashcard lặp lại ngắt quãng, Hán Việt, furigana, thẻ chữ Hán, trắc nghiệm từ vựng và ngữ pháp. Học trên điện thoại hoặc máy tính, có tài khoản để đồng bộ tiến độ.", "softwareVersion": "1.4", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Daruma N3", "alternateName": ["Daruma N4", "N3 Nihongo Go", "MIMIKARA N3 Flashcard"], "url": "https://tranhuutai1803-cloud.github.io/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": ["vi", "ja"], "description": "Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riêng hai trình độ N4 và N3 (bấm chọn trình độ cần học). Thời khóa biểu mỗi ngày; N3 có 1.161 từ vựng và 164 thẻ ngữ pháp (theo Mimikara và dàn bài Shinkanzen), N4 có 791 từ vựng và 95 thẻ ngữ pháp xếp theo thứ tự 25 bài 26–50. Đọc hiểu N3 học kèm sách Shinkanzen (72 bài: từ vựng, ngữ pháp, đáp án và giải thích). Chọn giáo trình và số ngày để lên lịch học; flashcard lặp lại ngắt quãng, Hán Việt, furigana, thẻ chữ Hán, trắc nghiệm từ vựng và ngữ pháp. Học trên điện thoại hoặc máy tính, có tài khoản để đồng bộ tiến độ.", "softwareVersion": "1.5", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}</script>
 <script>window.MMK_SERVER = "https://script.google.com/macros/s/AKfycbxplbNcR2JKVCaU0STY8ZG1f55cYr7YzoacVLbtRZrfuSxj7m7t16ZOMFjCPZcwNleAQw/exec";</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1802,13 +1802,85 @@ body.gate .lvpill,body.gate .lvsw,body.one-level .lvpill,body.one-level .lvsw{di
 .s-ctl-in.pre.solo{grid-template-columns:minmax(0,1fr)}
 .srch-m .hj-rel{margin:0 0 10px}
 @media (max-width:560px){.sktabs{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ================= v1.5: Vui học ================= */
+.fx-strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.fx-pill{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.fx-pill b{color:var(--ink);font-size:15px}
+.fx-pill.fl b{color:var(--daruma)}
+.fx-pill.zero{color:var(--muted)}
+.fx-pill.rk b{font-family:var(--f-jp);font-weight:700;font-size:16px;color:var(--daruma)}
+.fx-pill.rk small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fx-pill.xp{cursor:default;background:var(--gold-soft);border-color:transparent;color:var(--gold)}
+.fx-pill.xp b{color:var(--gold)}
+.fx-pill:hover:not(.xp){border-color:var(--line-2)}
+.fx-pill:focus-visible{outline:none;box-shadow:var(--ring)}
+.fx-bar{display:inline-block;position:relative;width:64px;height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden;flex:none}
+.fx-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--daruma),var(--daruma-gold));border-radius:99px}
+.fx-bar.big{display:block;width:100%;height:10px;margin:10px 0 8px}
+.fxpop{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-160%);z-index:120;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(92vw,440px);padding:12px 18px 12px 12px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-2);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);cursor:pointer;color:var(--ink)}
+.fxpop.show{transform:translate(-50%,0)}
+.fxpop .fxi{flex:none;display:grid;place-items:center;width:46px;height:46px;font-size:30px;line-height:1}
+.fxpop .fxi .daruma{width:46px;height:46px}
+.fxpop b{display:block;font-size:16px}
+.fxpop small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.fxr{font-size:21px;font-weight:700;color:var(--daruma)}
+.fx-cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:119}
+@media (prefers-reduced-motion:reduce){.fxpop{transition:none}}
+.aw-r1{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.aw-seal{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--daruma);color:#fff;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35),var(--shadow-1)}
+.aw-seal span{font-size:30px;font-weight:700}
+.aw-rt{flex:1 1 240px;min-width:0}
+.aw-rt p{margin:0}
+.aw-rt h2{margin:2px 0 0;font-size:26px}
+.aw-rt h2 small{font-size:14px;font-weight:400;color:var(--muted);margin-left:6px}
+.aw-ladder{display:flex;flex-wrap:wrap;gap:4px;list-style:none;padding:0;margin:14px 0 0}
+.aw-ladder li{font-size:13px;padding:2px 7px;border-radius:8px;background:var(--surface-3);color:var(--faint)}
+.aw-ladder li.got{color:var(--ink-2);background:var(--daruma-soft)}
+.aw-ladder li.cur{color:#fff;background:var(--daruma);font-weight:700}
+.aw-bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:150px;list-style:none;margin:0;padding:0}
+.aw-bars li{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;min-width:0}
+.aw-bars i{display:block;width:100%;max-width:22px;min-height:2px;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--pri) 70%,var(--surface))}
+.aw-bars li.now i{background:var(--daruma)}
+.aw-bars span{font-size:10.5px;color:var(--muted)}
+.aw-rec{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.aw-rec li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:10px;background:var(--surface-2);font-size:14px}
+.aw-bdg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.bdg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:12px 8px;border-radius:14px;border:1px dashed var(--line-2);color:var(--faint);min-width:0}
+.bdg .bi{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--surface-3);font-size:26px;line-height:1;filter:grayscale(1);opacity:.5}
+.bdg .bi .daruma{width:40px;height:40px}
+.bdg b{font-size:13.5px;color:var(--muted)}
+.bdg small{font-size:11.5px;line-height:1.35}
+.bdg.got{border-style:solid;border-color:color-mix(in srgb,var(--daruma-gold) 60%,var(--line));background:color-mix(in srgb,var(--daruma-gold) 9%,var(--surface));color:var(--ink-2)}
+.bdg.got .bi{filter:none;opacity:1;background:color-mix(in srgb,var(--daruma-gold) 28%,var(--surface))}
+.bdg.got b{color:var(--ink)}
+#blitz .s-body-in{max-width:720px}
+.bz-prog i{background:linear-gradient(90deg,var(--daruma),var(--daruma-gold));transition:width .1s linear}
+.bz-ready{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:24px 8px}
+.bz-ready h2{margin:0;font-size:24px;text-wrap:balance}
+.bz-ready p{margin:0;max-width:34em;color:var(--ink-2)}
+.bz-big{font-size:64px;line-height:1}
+.bz-count{display:grid;place-items:center;height:50vh;font-size:120px;font-weight:800;color:var(--daruma)}
+.bz-hud{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;font-size:14px;color:var(--muted)}
+.bz-hud b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.bz-cb{min-width:84px;text-align:right;font-weight:700;color:var(--ink-2)}
+.bz-cb em{font-style:normal;padding:1px 7px;border-radius:99px;background:var(--daruma);color:#fff;margin-left:4px}
+.bz-cb.hot{color:var(--daruma)}
+.bz-sent{display:flex;flex-direction:column;align-items:center;gap:2px}
+.bz-w{font-size:44px;line-height:1.25}
+.bz-k{font-size:16px;color:var(--muted)}
+.bz-m{font-size:22px;line-height:1.45}
+.bz-q.good .qsent{border-color:var(--good)}
+.bz-q.wrong .qsent{border-color:var(--again);animation:bzshake .3s}
+@keyframes bzshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.bz-q.wrong .qsent{animation:none}}
+@media (max-width:560px){.bz-w{font-size:36px}.aw-seal{width:76px;height:76px}.aw-seal span{font-size:24px}.aw-bars{height:120px}.fx-pill{font-size:12.5px;padding:3px 10px}}
 </style>
 </head>
 <body>
 <noscript><div style="max-width:640px;margin:40px auto;padding:0 16px;font:16px/1.6 system-ui;color:#eee"><h1>Daruma N3</h1><p>Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riêng hai trình độ N4 và N3 (bấm chọn trình độ cần học). Thời khóa biểu mỗi ngày; N3 có 1.161 từ vựng và 164 thẻ ngữ pháp (theo Mimikara và dàn bài Shinkanzen), N4 có 791 từ vựng và 95 thẻ ngữ pháp xếp theo thứ tự 25 bài 26–50. Đọc hiểu N3 học kèm sách Shinkanzen (72 bài: từ vựng, ngữ pháp, đáp án và giải thích). Chọn giáo trình và số ngày để lên lịch học; flashcard lặp lại ngắt quãng, Hán Việt, furigana, thẻ chữ Hán, trắc nghiệm từ vựng và ngữ pháp. Học trên điện thoại hoặc máy tính, có tài khoản để đồng bộ tiến độ.</p><p>Hãy bật JavaScript để dùng ứng dụng.</p></div></noscript>
 <div id="app">
   <aside class="side" id="side">
-    <button class="brand" data-act="go" data-view="today" aria-label="Daruma N3 — về trang Hôm nay"><span class="seal" aria-hidden="true"><svg class="daruma" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C16 4 6 16.5 6 33c0 16 10.5 27 26 27s26-11 26-27C58 16.5 48 4 32 4z" fill="#d3311f"/><path d="M32 60c-9.4 0-17-3.9-21.6-10.4C16.6 53.6 24 55.6 32 55.6s15.4-2 21.6-6C49 56.1 41.4 60 32 60z" fill="#000" opacity=".18"/><path d="M32 12.5c-11.2 0-19 6.7-19 16S20.8 43.5 32 43.5s19-5.7 19-15-7.8-16-19-16z" fill="#f6e3c5"/><path d="M16 20.2c3.2-3.4 8.4-4 12-1.3M48 20.2c-3.2-3.4-8.4-4-12-1.3" fill="none" stroke="#1d1a22" stroke-width="2.5" stroke-linecap="round"/><circle cx="23.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27.4" r="3.6" fill="#1d1a22"/><path d="M32 30v4M27.2 38c3.2 1.7 6.4 1.7 9.6 0M17.5 33.5c2.4 2.3 5 3 7.6 2.5M46.5 33.5c-2.4 2.3-5 3-7.6 2.5" fill="none" stroke="#1d1a22" stroke-width="1.7" stroke-linecap="round"/><path d="M21 48.5c3.4-2.2 7-3.3 11-3.3s7.6 1.1 11 3.3M27 51.5v4.5M32 50.5v6M37 51.5v4.5" fill="none" stroke="#f0c04a" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Daruma N3</b><small>Học JLPT N3 mỗi ngày <em class="ver">v1.4</em></small></span></button>
+    <button class="brand" data-act="go" data-view="today" aria-label="Daruma N3 — về trang Hôm nay"><span class="seal" aria-hidden="true"><svg class="daruma" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C16 4 6 16.5 6 33c0 16 10.5 27 26 27s26-11 26-27C58 16.5 48 4 32 4z" fill="#d3311f"/><path d="M32 60c-9.4 0-17-3.9-21.6-10.4C16.6 53.6 24 55.6 32 55.6s15.4-2 21.6-6C49 56.1 41.4 60 32 60z" fill="#000" opacity=".18"/><path d="M32 12.5c-11.2 0-19 6.7-19 16S20.8 43.5 32 43.5s19-5.7 19-15-7.8-16-19-16z" fill="#f6e3c5"/><path d="M16 20.2c3.2-3.4 8.4-4 12-1.3M48 20.2c-3.2-3.4-8.4-4-12-1.3" fill="none" stroke="#1d1a22" stroke-width="2.5" stroke-linecap="round"/><circle cx="23.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27.4" r="3.6" fill="#1d1a22"/><path d="M32 30v4M27.2 38c3.2 1.7 6.4 1.7 9.6 0M17.5 33.5c2.4 2.3 5 3 7.6 2.5M46.5 33.5c-2.4 2.3-5 3-7.6 2.5" fill="none" stroke="#1d1a22" stroke-width="1.7" stroke-linecap="round"/><path d="M21 48.5c3.4-2.2 7-3.3 11-3.3s7.6 1.1 11 3.3M27 51.5v4.5M32 50.5v6M37 51.5v4.5" fill="none" stroke="#f0c04a" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Daruma N3</b><small>Học JLPT N3 mỗi ngày <em class="ver">v1.5</em></small></span></button>
     <div class="lvsw" id="lvSide" role="group" aria-label="Chọn trình độ học"><button type="button" data-act="lv" data-lv="n4" aria-pressed="false"><b>N4</b><small>Sơ cấp</small></button><button type="button" data-act="lv" data-lv="n3" aria-pressed="true"><b>N3</b><small>Trung cấp</small></button></div>
     <nav class="tabs" id="tabs" aria-label="Điều hướng"></nav>
     <div class="side-foot" id="sideFoot"></div>
@@ -1816,7 +1888,7 @@ body.gate .lvpill,body.gate .lvsw,body.one-level .lvpill,body.one-level .lvsw{di
   <div class="page">
     <header class="top">
       <div class="wrap top-in">
-        <button class="brand" data-act="go" data-view="today" aria-label="Daruma N3 — về trang Hôm nay"><span class="seal" aria-hidden="true"><svg class="daruma" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C16 4 6 16.5 6 33c0 16 10.5 27 26 27s26-11 26-27C58 16.5 48 4 32 4z" fill="#d3311f"/><path d="M32 60c-9.4 0-17-3.9-21.6-10.4C16.6 53.6 24 55.6 32 55.6s15.4-2 21.6-6C49 56.1 41.4 60 32 60z" fill="#000" opacity=".18"/><path d="M32 12.5c-11.2 0-19 6.7-19 16S20.8 43.5 32 43.5s19-5.7 19-15-7.8-16-19-16z" fill="#f6e3c5"/><path d="M16 20.2c3.2-3.4 8.4-4 12-1.3M48 20.2c-3.2-3.4-8.4-4-12-1.3" fill="none" stroke="#1d1a22" stroke-width="2.5" stroke-linecap="round"/><circle cx="23.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27.4" r="3.6" fill="#1d1a22"/><path d="M32 30v4M27.2 38c3.2 1.7 6.4 1.7 9.6 0M17.5 33.5c2.4 2.3 5 3 7.6 2.5M46.5 33.5c-2.4 2.3-5 3-7.6 2.5" fill="none" stroke="#1d1a22" stroke-width="1.7" stroke-linecap="round"/><path d="M21 48.5c3.4-2.2 7-3.3 11-3.3s7.6 1.1 11 3.3M27 51.5v4.5M32 50.5v6M37 51.5v4.5" fill="none" stroke="#f0c04a" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Daruma N3</b><small>Học JLPT N3 mỗi ngày <em class="ver">v1.4</em></small></span></button>
+        <button class="brand" data-act="go" data-view="today" aria-label="Daruma N3 — về trang Hôm nay"><span class="seal" aria-hidden="true"><svg class="daruma" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C16 4 6 16.5 6 33c0 16 10.5 27 26 27s26-11 26-27C58 16.5 48 4 32 4z" fill="#d3311f"/><path d="M32 60c-9.4 0-17-3.9-21.6-10.4C16.6 53.6 24 55.6 32 55.6s15.4-2 21.6-6C49 56.1 41.4 60 32 60z" fill="#000" opacity=".18"/><path d="M32 12.5c-11.2 0-19 6.7-19 16S20.8 43.5 32 43.5s19-5.7 19-15-7.8-16-19-16z" fill="#f6e3c5"/><path d="M16 20.2c3.2-3.4 8.4-4 12-1.3M48 20.2c-3.2-3.4-8.4-4-12-1.3" fill="none" stroke="#1d1a22" stroke-width="2.5" stroke-linecap="round"/><circle cx="23.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27.4" r="3.6" fill="#1d1a22"/><path d="M32 30v4M27.2 38c3.2 1.7 6.4 1.7 9.6 0M17.5 33.5c2.4 2.3 5 3 7.6 2.5M46.5 33.5c-2.4 2.3-5 3-7.6 2.5" fill="none" stroke="#1d1a22" stroke-width="1.7" stroke-linecap="round"/><path d="M21 48.5c3.4-2.2 7-3.3 11-3.3s7.6 1.1 11 3.3M27 51.5v4.5M32 50.5v6M37 51.5v4.5" fill="none" stroke="#f0c04a" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Daruma N3</b><small>Học JLPT N3 mỗi ngày <em class="ver">v1.5</em></small></span></button>
         <button class="srch" data-act="search" aria-label="Tra cứu từ vựng, ngữ pháp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Tra từ, chữ Hán, ngữ pháp…</span><kbd>/</kbd></button>
         <div class="tright"><button class="lvpill" id="lvTop" type="button" data-act="lvopen" aria-haspopup="dialog" aria-label="Chọn trình độ: đang học N3"><span id="lvTopT">N3</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><button class="acctbtn reg" id="regBtn" data-act="register" hidden>Đăng ký</button><button class="acctbtn" id="acctBtn" data-act="acct" hidden></button><button class="sync" id="sync" data-act="go" data-view="settings" data-s="connecting" aria-label="Trạng thái lưu dữ liệu"></button></div>
       </div>
@@ -1826,7 +1898,7 @@ body.gate .lvpill,body.gate .lvsw,body.one-level .lvpill,body.one-level .lvsw{di
   <nav class="bnav" id="bnav" aria-label="Điều hướng"></nav>
 </div>
 <section id="study" class="study" hidden aria-label="Phiên học flashcard"></section>
-<section id="viewer" class="study" hidden aria-label="Xem ngẫu nhiên"></section><section id="speed" class="study" hidden aria-label="Học tốc độ"></section><section id="hjl" class="study" hidden aria-label="Học chữ Hán"></section>
+<section id="viewer" class="study" hidden aria-label="Xem ngẫu nhiên"></section><section id="speed" class="study" hidden aria-label="Học tốc độ"></section><section id="hjl" class="study" hidden aria-label="Học chữ Hán"></section><section id="blitz" class="study" hidden aria-label="Thử thách 60 giây"></section>
 <div id="modal" class="modal" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="tip" class="tip" role="tooltip"></div>
@@ -1838,11 +1910,18 @@ body.gate .lvpill,body.gate .lvsw,body.one-level .lvpill,body.one-level .lvsw{di
 (() => {
 'use strict';
 /* ================= App identity ================= */
-const APP_VER = '1.4', BUILD = '2026-12-08', FILE_NAME = 'MIMIKARA_N3_Flashcard_v1.4_2026-12-08';
+const APP_VER = '1.5', BUILD = '2026-12-08', FILE_NAME = 'MIMIKARA_N3_Flashcard_v1.5_2026-12-08';
 const WEB_URL = 'https:\/\/tranhuutai1803-cloud.github.io\/';   // public site of the group (accounts live there)
 const APP_NAME = 'Daruma N3';
 const SCHEMA = 1, LS_KEY = 'mimikara-n3-flashcard', LS_UI = 'mimikara-n3-flashcard-ui';
 const CHANGELOG = [
+  {v:'1.5', r:1, d:'08/12/2026', s:'Vui học: điểm kinh nghiệm, đẳng cấp 級・段, huy hiệu và Thử thách 60 giây', t:[
+    'Điểm kinh nghiệm cho mọi việc học: 3 điểm mỗi thẻ mới, 1 điểm mỗi câu trả lời (ôn thẻ, trắc nghiệm, Học tốc độ, chữ Hán, đọc hiểu). Đẳng cấp xếp như võ, cờ Nhật: từ 十級 lên 一級 rồi 初段 đến 十段.',
+    'Trang Hôm nay có dải chuỗi ngày học liên tiếp, đẳng cấp kèm thanh tiến độ và điểm hôm nay. Xong cả thời khóa biểu thì có pháo giấy mừng Daruma đủ hai mắt.',
+    'Tiến độ › Thành tích: đẳng cấp, biểu đồ điểm 14 ngày, kỷ lục và 19 huy hiệu (chuỗi ngày, số từ, chữ Hán, ngữ pháp, điểm tuyệt đối, Thử thách 60 giây…). Huy hiệu mới và lên đẳng có thông báo, âm thanh và pháo giấy.',
+    'Thử thách 60 giây (trang Luyện tập, Hôm nay, Thành tích): trả lời nhanh nhiều câu nhất (nghĩa, chọn từ, cách đọc, chữ Hán); đúng liền 5/10/20 câu được nhân 2/3/4 điểm; lưu kỷ lục, ôn lại các mục sai.',
+    'Âm thanh đúng/sai ở các bài trắc nghiệm và kiểm tra chữ Hán. Bật tắt âm thanh và pháo giấy ở Cài đặt › Vui học (lưu theo máy; máy đặt giảm chuyển động thì không có pháo giấy).',
+  ]},
   {v:'1.4', r:1, d:'08/12/2026', s:'Chữ Hán: học từng chữ N5–N4 và N3 với chiết tự, hình, câu chuyện và thứ tự nét', t:[
     'Trang Học có thêm thẻ Chữ Hán: 245 chữ N5–N4 (trình độ N4) và 367 chữ N3, chia thành các bộ khoảng 15 chữ theo thứ tự xuất hiện trong từ vựng đang học.',
     'Mỗi chữ có âm Hán Việt, nghĩa, âm On và Kun, số nét, thứ tự nét vẽ từng nét (tô màu theo từng phần), chiết tự kèm hình minh họa, câu chuyện hình thành chữ (tượng hình, chỉ sự, hội ý, hình thanh có phần gợi âm), từ ví dụ trong giáo trình có furigana và giọng đọc, và các chữ có cùng bộ phận để khỏi nhầm.',
@@ -3696,7 +3775,7 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 
 /* ================= Navigation ================= */
 const VIEWS = [['today','Hôm nay','today'],['learn','Học','book'],['cn','Từ vựng chuyên ngành','briefcase','Chuyên ngành'],['practice','Luyện tập','bolt'],['progress','Tiến độ','chart'],['settings','Cài đặt','settings']];
-const HIDDEN_VIEWS = {add:'learn', deck:'learn', list:'learn', read:'learn', dk:'learn', plan:'progress'};   // pages reached from a main page
+const HIDDEN_VIEWS = {add:'learn', deck:'learn', list:'learn', read:'learn', dk:'learn', plan:'progress', awards:'progress'};   // pages reached from a main page
 const views = () => isAdmin() && Sync.mode === 'server' ? [...VIEWS, ['admin','Quản trị','users']] : VIEWS;
 const okView = v => views().some(x => x[0] === v) || v in HIDDEN_VIEWS;
 function renderNavOnly() {
@@ -3764,6 +3843,7 @@ function render() {
   else if (UI.view === 'learn') m.innerHTML = viewLearn();
   else if (UI.view === 'practice') m.innerHTML = viewPractice();
   else if (UI.view === 'progress') m.innerHTML = viewProgress();
+  else if (UI.view === 'awards') m.innerHTML = viewAwards();
   else if (UI.view === 'read') m.innerHTML = viewRead();
   else if (UI.view === 'dk') m.innerHTML = viewDk();
   else if (UI.view === 'deck') m.innerHTML = viewDeck();
@@ -3773,6 +3853,7 @@ function render() {
   else if (UI.view === 'cn') m.innerHTML = viewCn();
   else if (UI.view === 'admin') m.innerHTML = viewAdmin();
   else m.innerHTML = viewToday();
+  setTimeout(fxCheck, 80);
 }
 function renderGate() {
   document.body.classList.add('gate');
@@ -4269,6 +4350,11 @@ function viewSettings() {
       <div class="setrow"><div class="t"><b>Xáo trộn thứ tự thẻ</b><small>Trộn thứ tự từ mới và bài luyện để không nhớ theo vị trí. Trong phiên học có nút xáo trộn để trộn lại các thẻ còn lại.</small></div>${sw('setShuffle', st.shuffle, 'Xáo trộn thứ tự thẻ')}</div>
       ${canSay() ? `<div class="setrow"><div class="t"><b>Chế độ nghe</b><small>Mặt trước chỉ phát âm, không hiện chữ — luyện nghe và nhớ lại. Bật/tắt nhanh bằng nút tai nghe trong phiên học.</small></div>${sw('setListen', st.listen, 'Chế độ nghe')}</div>` : ''}
     </section>
+    <section class="panel"><h2>${ic('star')} Vui học</h2>
+      <div class="setrow"><div class="t"><b>Âm thanh hiệu ứng</b><small>Tiếng đúng, sai, chuỗi đúng và lúc ăn mừng ở trắc nghiệm, kiểm tra chữ Hán và Thử thách 60 giây. Lưu riêng cho máy này.</small></div>${sw('setFxSnd', fxSnd(), 'Âm thanh hiệu ứng')}</div>
+      <div class="setrow"><div class="t"><b>Pháo giấy khi ăn mừng</b><small>Khi xong thời khóa biểu, có huy hiệu mới, lên đẳng hoặc lập kỷ lục. Máy đặt giảm chuyển động thì luôn tắt.</small></div>${sw('setFxAnim', FXS.anim !== false, 'Pháo giấy khi ăn mừng')}</div>
+      <div class="row" style="margin-top:8px"><button class="btn btn-sec btn-sm" data-act="go" data-view="awards">${ic('trophy')} Thành tích và huy hiệu</button></div>
+    </section>
     <section class="panel"><h2>${ic('user')} Tài khoản & lưu tiến độ</h2>
       <div id="acctBox" data-sig="${esc(acctSig())}">${accountHtml()}</div>
       <div class="row"><button class="btn btn-sec" data-act="export">${ic('download')} Xuất bản sao lưu</button><button class="btn btn-sec" data-act="import">${ic('upload')} Khôi phục từ tệp</button><button class="btn btn-sec" data-act="copyprog">${ic('copy')} Chép mã tiến độ</button><button class="btn btn-sec" data-act="pastebox">${ic('copy')} Dán mã tiến độ</button></div>
@@ -4287,6 +4373,7 @@ function viewSettings() {
       <p><b>Hình liên tưởng</b>: mặt sau mọi thẻ từ có hình ghép từ biểu tượng và một câu liên tưởng nối hình với chữ Hán, cách đọc và nghĩa. Thẻ ngữ pháp có <b>Mẹo ghi nhớ</b>: một móc nhớ ngắn để nhớ mẫu và phân biệt với mẫu dễ nhầm. Muốn ẩn, hoặc đưa hình lên mặt trước để đoán từ, chọn trong Mặt thẻ.</p>
       <p><b>Thẻ đọc chữ Hán (漢→あ)</b>: khi đã nhớ cách đọc một từ được 3 ngày, ứng dụng mở thêm thẻ ngược. Nhìn chữ Hán, gõ cách đọc bằng romaji (vd <i>goukaku</i>) hoặc kana. Ứng dụng tô chỗ sai và gọi tên lỗi (trường âm, âm ngắt っ, âm đục, âm ghép) — đúng các bẫy của phần 漢字読み.</p>
       <p><b>Chữ Hán</b> (Học › Chữ Hán): ${LEVEL === 'n4' ? '245 chữ N5–N4' : '367 chữ N3'}, chia thành các bộ khoảng 15 chữ. Bấm một chữ để xem âm Hán Việt, nghĩa, âm On/Kun, thứ tự nét (bấm <b>Xem lại thứ tự nét</b> để vẽ lại), <b>chiết tự</b>: chữ được tách thành các phần có hình và nghĩa, cùng câu chuyện giải thích vì sao ghép như vậy. Chữ <b>hình thanh</b> có một phần chỉ nghĩa và một phần gợi âm On: nhớ phần gợi âm là đoán được cách đọc của cả nhóm chữ (青 → 晴 情 精 静). <b>Học chữ mới</b>: xem từng chữ, cứ 5 chữ có một lượt kiểm tra nhanh; chữ sai được xem lại rồi hỏi lại. Chữ đã học được ôn cùng các thẻ khác ở tiết Ôn thẻ đến hạn.</p>
+      <p><b>Điểm kinh nghiệm và đẳng cấp</b>: mỗi thẻ mới 3 điểm, mỗi câu trả lời 1 điểm (ôn thẻ, trắc nghiệm, Học tốc độ, chữ Hán, đọc hiểu, Thử thách 60 giây). Đẳng cấp xếp như võ, cờ, thư pháp Nhật: 十級 lên dần tới 一級, rồi 初段 đến 十段. Trang Hôm nay hiện chuỗi ngày học liên tiếp, đẳng cấp và điểm hôm nay; Tiến độ › <b>Thành tích</b> có biểu đồ điểm, kỷ lục và huy hiệu. <b>Thử thách 60 giây</b> (trang Luyện tập): trả lời nhanh nhiều câu nhất, đúng liền 5 câu được nhân đôi điểm.</p>
       <p><b>Trắc nghiệm từ vựng</b> (trang Luyện tập): 20 câu trộn 4 dạng từ các từ bạn đã học, có giải thích; từ làm sai tự quay lại lịch học. <b>Từ hay quên</b>: thẻ đã vào lịch ôn mà phải học lại từ 3 lần được gom lại để ôn riêng — hãy bấm <b>Thêm mẹo nhớ</b> ở mặt sau để ghi liên tưởng của riêng bạn.</p>
       <p>Trong phiên học: nút ${ic('shuffle')} trộn lại các thẻ còn lại; nút ${ic('ear')} bật chế độ nghe (mặt trước chỉ phát âm).</p>
       <p><b>Thời khóa biểu</b> (trang Hôm nay): ${HAS_RD() ? 4 : 3} tiết làm theo thứ tự — ôn thẻ đến hạn, từ vựng mới theo lịch, ngữ pháp${HAS_RD() ? ', đọc hiểu' : ''}. Tiết nào xong sẽ được đánh dấu; không bắt buộc làm hết trong một lần ngồi.</p>
@@ -4668,7 +4755,7 @@ function renderQuiz() {
 function qpick(i) {
   if (!SES || SES.mode !== 'quiz' || SES.picked != null) return;
   const q = SES.qs[SES.qi]; if (!q || !q.opts[i]) return;
-  SES.picked = i; const ok = q.opts[i].ok;
+  SES.picked = i; const ok = q.opts[i].ok; fxAnswer(ok);
   const bt = SES.byType[q.type] || (SES.byType[q.type] = [0, 0]); bt[1]++;
   const day = studyDate(), L = S.log[day] || (S.log[day] = [0, 0, 0, 0]);
   L[1]++; L[3] += Math.min(90, Math.round((now() - SES.shownAt) / 1000));
@@ -5402,6 +5489,270 @@ function hjSearch(q, qv) {
 const hjChips = cs => `<div class="hj-rel">${cs.map(c => { const r = HJ().map.get(c); return `<button class="hj-chip" data-act="hjshow" data-c="${esc(c)}"><b class="jp" lang="ja">${esc(c)}</b><small>${esc(r.hv || '国字')}</small></button>`; }).join('')}</div>`;
 
 const hjLearnedN = () => hjAll().filter(c => { const a = S.cards[hjId(c)]; return a && a[0]; }).length;
+/* ================= v1.5: Vui học — điểm kinh nghiệm (経験値), đẳng cấp 級・段, huy hiệu, Thử thách 60 giây, âm thanh và pháo giấy =================
+   XP is worked out from the study log (3 per new card, 1 per answer), so it syncs with the log and needs nothing new on the server.
+   What only this device knows (sound on/off, badges already celebrated, days the timetable was finished) is kept in localStorage 'daruma-fx'. */
+const LS_FX = 'daruma-fx';
+const FXS = (() => { try { const o = JSON.parse(lsGet(LS_FX) || 'null'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } })();
+const fxSave = () => lsSet(LS_FX, JSON.stringify(FXS));
+const fxSnd = () => FXS.snd !== false;
+const fxAnim = () => FXS.anim !== false && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const dayXP = L => Array.isArray(L) ? 3 * (L[0] || 0) + (L[1] || 0) : 0;
+function xpTotal() { let t = +S.settings.xp0 || 0; for (const d in S.log) t += dayXP(S.log[d]); return t; }
+const xpToday = () => dayXP(S.log[studyDate()]);
+const RANKS = [['十級', 'じゅっきゅう'], ['九級', 'きゅうきゅう'], ['八級', 'はっきゅう'], ['七級', 'ななきゅう'], ['六級', 'ろっきゅう'], ['五級', 'ごきゅう'], ['四級', 'よんきゅう'], ['三級', 'さんきゅう'], ['二級', 'にきゅう'], ['一級', 'いっきゅう'],
+  ['初段', 'しょだん'], ['二段', 'にだん'], ['三段', 'さんだん'], ['四段', 'よんだん'], ['五段', 'ごだん'], ['六段', 'ろくだん'], ['七段', 'ななだん'], ['八段', 'はちだん'], ['九段', 'くだん'], ['十段', 'じゅうだん']];
+const rankXP = n => 50 * n * (n + 3);   // 0 · 200 · 500 · 900 · 1.400 … 一級 5.400 · 初段 6.500 · 十段 20.900
+function rankOf(xp) {
+  let n = 0; while (n + 1 < RANKS.length && xp >= rankXP(n + 1)) n++;
+  const a = rankXP(n), b = n + 1 < RANKS.length ? rankXP(n + 1) : null;
+  return {n, name:RANKS[n][0], yomi:RANKS[n][1], xp, from:a, to:b, pc:b ? Math.max(0, Math.min(100, Math.round((xp - a) / (b - a) * 100))) : 100, next:b ? RANKS[n + 1][0] : ''};
+}
+const rankKind = n => n < 10 ? 'kyū' : 'dan';
+function bestStreak() {
+  const ds = Object.keys(S.log).filter(d => active(d)).sort(); let best = 0, run = 0, prev = '';
+  for (const d of ds) { run = prev && addDays(prev, 1) === d ? run + 1 : 1; prev = d; if (run > best) best = run; }
+  return Math.max(best, streak());
+}
+function weekFull() {
+  for (const d in S.log) { if (wdOf(d) !== 1 || !active(d)) continue; let ok = true; for (let i = 1; i < 7; i++) if (!active(addDays(d, i))) { ok = false; break; } if (ok) return true; }
+  return false;
+}
+function fxStats() {
+  const all = statsOf(allIds()), tests = S.tests.filter(Boolean), bl = tests.filter(t => t.k === 'blitz');
+  return {streak:streak(), best:bestStreak(), words:all.seen, wTotal:all.total, hj:HAS_HJ() ? hjLearnedN() : 0, hjT:HAS_HJ() ? hjAll().length : 0,
+    gram:[...GRAM.keys()].filter(id => S.cards[id] && S.cards[id][0]).length, xp:xpTotal(),
+    perfect:tests.some(t => t.k !== 'blitz' && t.n >= 10 && t.ok === t.n), blitz:Math.max(0, ...bl.map(t => +t.s || 0)), combo:Math.max(0, ...bl.map(t => +t.c || 0)),
+    week:weekFull(), full:(FXS.full || []).length};
+}
+const BADGES = [
+  ['st3', '🔥', 'Ba ngày liền', 'Học 3 ngày liên tiếp', s => s.best >= 3],
+  ['st7', '🔥', 'Một tuần bền bỉ', 'Học 7 ngày liên tiếp', s => s.best >= 7],
+  ['st30', '🏮', 'Một tháng không nghỉ', 'Học 30 ngày liên tiếp', s => s.best >= 30],
+  ['st100', '🏯', 'Trăm ngày', 'Học 100 ngày liên tiếp', s => s.best >= 100],
+  ['full', 'D', 'Đủ hai mắt', 'Xong cả thời khóa biểu của một ngày', s => s.full >= 1],
+  ['wk', '📅', 'Tuần trọn vẹn', 'Một tuần từ thứ Hai đến Chủ nhật ngày nào cũng học', s => s.week],
+  ['w100', '📗', '100 từ', 'Học 100 từ vựng', s => s.words >= 100],
+  ['w500', '📚', '500 từ', 'Học 500 từ vựng', s => s.words >= 500],
+  ['wall', '🎓', 'Trọn bộ từ vựng', 'Học hết từ vựng của trình độ đang học', s => s.wTotal > 0 && s.words >= s.wTotal],
+  ['h50', '🖌️', '50 chữ Hán', 'Học 50 chữ Hán', s => s.hj >= 50],
+  ['h200', '🀄', '200 chữ Hán', 'Học 200 chữ Hán', s => s.hj >= 200],
+  ['hall', '🏆', 'Trọn bộ chữ Hán', 'Học hết chữ Hán của trình độ đang học', s => s.hjT > 0 && s.hj >= s.hjT],
+  ['g50', '📝', '50 mẫu ngữ pháp', 'Học 50 thẻ ngữ pháp', s => s.gram >= 50],
+  ['q100', '💯', 'Điểm tuyệt đối', 'Làm đúng hết một đề trắc nghiệm từ 10 câu trở lên', s => s.perfect],
+  ['b100', '⚡', 'Tia chớp', 'Thử thách 60 giây đạt 100 điểm', s => s.blitz >= 100],
+  ['b300', '🌩️', 'Thần tốc', 'Thử thách 60 giây đạt 300 điểm', s => s.blitz >= 300],
+  ['c15', '🔗', 'Chuỗi 15', 'Đúng liền 15 câu trong Thử thách 60 giây', s => s.combo >= 15],
+  ['x1k', '⭐', '1.000 điểm', 'Đạt 1.000 điểm kinh nghiệm', s => s.xp >= 1000],
+  ['dan', '🥋', 'Lên 初段', `Đạt đẳng 初段 (${fmtN(rankXP(10))} điểm kinh nghiệm)`, s => s.xp >= rankXP(10)],
+];
+const badgeIc = b => b[1] === 'D' ? daruma(2) : `<span aria-hidden="true">${b[1]}</span>`;
+
+/* ---- sounds (Web Audio, no files) ---- */
+const FXA = {c:null};
+function fxTone(f, t, d, type = 'sine', v = .07, f2 = 0) {
+  const c = FXA.c, o = c.createOscillator(), g = c.createGain(), s = c.currentTime + t;
+  o.type = type; o.frequency.setValueAtTime(f, s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, s + d);
+  g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(v, s + .012); g.gain.exponentialRampToValueAtTime(.0001, s + d);
+  o.connect(g); g.connect(c.destination); o.start(s); o.stop(s + d + .02);
+}
+function fxSound(kind) {
+  if (!fxSnd()) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    if (!FXA.c) FXA.c = new AC(); if (FXA.c.state === 'suspended') FXA.c.resume();
+    if (kind === 'ok') { fxTone(880, 0, .09); fxTone(1318.5, .07, .14); }
+    else if (kind === 'bad') fxTone(220, 0, .22, 'triangle', .08, 150);
+    else if (kind === 'combo') { fxTone(784, 0, .08); fxTone(988, .06, .08); fxTone(1318.5, .12, .16); }
+    else if (kind === 'tick') fxTone(1200, 0, .04, 'square', .025);
+    else if (kind === 'win') [523.3, 659.3, 784, 1046.5].forEach((f, i) => fxTone(f, i * .1, i === 3 ? .4 : .14, 'triangle', .08));
+  } catch (e) {}
+}
+function fxAnswer(ok) { fxSound(ok ? 'ok' : 'bad'); }
+
+/* ---- celebration: a small card + confetti (none when the device asks for less motion) ---- */
+function fxConfetti() {
+  if (!fxAnim()) return;
+  const cv = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  cv.className = 'fx-cv'; cv.width = W * dpr; cv.height = H * dpr; document.body.appendChild(cv);
+  const x = cv.getContext('2d'); x.scale(dpr, dpr);
+  const cs = getComputedStyle(document.documentElement), col = ['--daruma', '--daruma-gold', '--pri', '--good', '--hj3'].map(v => cs.getPropertyValue(v).trim() || '#d3311f');
+  const P = Array.from({length:110}, () => ({x:W / 2 + (Math.random() - .5) * W * .3, y:H * .32, vx:(Math.random() - .5) * 9, vy:-Math.random() * 9 - 3, r:4 + Math.random() * 5, a:Math.random() * 6, va:(Math.random() - .5) * .3, c:col[Math.floor(Math.random() * col.length)]}));
+  const t0 = performance.now();
+  const step = t => {
+    const k = (t - t0) / 1700; x.clearRect(0, 0, W, H);
+    for (const p of P) { p.vy += .22; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.globalAlpha = Math.max(0, 1 - k); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); }
+    if (k < 1) requestAnimationFrame(step); else cv.remove();
+  };
+  requestAnimationFrame(step);
+}
+let fxPopT = 0;
+const FXQ = [];   // celebrations wait their turn: a rank, then each new badge
+function fxCelebrate(title, sub, icon) { FXQ.push([title, sub, icon]); if (FXQ.length === 1) fxShowNext(); }
+function fxShowNext() {
+  const it = FXQ[0]; if (!it) return;
+  let el = $('#fxpop');
+  if (!el) { el = document.createElement('div'); el.id = 'fxpop'; el.className = 'fxpop'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); el.addEventListener('click', fxPopDone); }
+  el.innerHTML = `<span class="fxi">${it[2] || daruma(2)}</span><span><b>${esc(it[0])}</b>${it[1] ? `<small>${esc(it[1])}</small>` : ''}</span>`;
+  el.classList.add('show'); fxSound('win'); fxConfetti();
+  clearTimeout(fxPopT); fxPopT = setTimeout(fxPopDone, 3800);
+}
+function fxPopDone() {
+  clearTimeout(fxPopT); const el = $('#fxpop'); if (el) el.classList.remove('show');
+  FXQ.shift(); if (FXQ.length) fxPopT = setTimeout(fxShowNext, 450);
+}
+/* new badges, a new rank, a finished timetable: celebrate each once on this device */
+let fxT = 0;
+function fxCheck() {
+  if (needLogin()) return;
+  const t = Date.now(); if (t - fxT < 700) return; fxT = t;
+  const s = fxStats(), got = BADGES.filter(b => b[4](s)).map(b => b[0]), r = rankOf(s.xp).n;
+  if (!FXS.init) { FXS.init = 1; FXS.seen = got; FXS.rank = r; fxSave(); return; }   // the first time: what was done before v1.5 is not announced
+  const fresh = got.filter(id => !(FXS.seen || []).includes(id));
+  if (r > (FXS.rank || 0)) { FXS.rank = r; fxCelebrate(`Lên ${RANKS[r][0]}!`, `Đẳng cấp mới: ${RANKS[r][0]} (${RANKS[r][1]}) · ${fmtN(s.xp)} điểm kinh nghiệm`, `<span class="jp fxr" lang="ja">${RANKS[r][0]}</span>`); }
+  fresh.slice(0, 3).forEach((id, k) => { const b = BADGES.find(x => x[0] === id); fxCelebrate('Huy hiệu mới: ' + b[2], b[3] + (k === 2 && fresh.length > 3 ? ` · và ${fresh.length - 3} huy hiệu khác` : ''), badgeIc(b)); });
+  if (fresh.length) FXS.seen = [...new Set([...(FXS.seen || []), ...fresh])];
+  fxSave();
+}
+function fxDaruma(full) {   // called by the Hôm nay page: the timetable of today is finished
+  if (!full) return; const d = studyDate();
+  if (FXS.fullDay === d) return;
+  FXS.fullDay = d; FXS.full = [...(FXS.full || []).filter(x => x !== d), d].slice(-400); fxSave();
+  setTimeout(() => fxCelebrate('Daruma hôm nay đủ hai mắt!', 'Bạn đã xong cả thời khóa biểu hôm nay.'), 350);
+}
+
+/* ---- Hôm nay: streak, rank and today's points under the title ---- */
+function fxStrip() {
+  const sk = streak(), r = rankOf(xpTotal()), xt = xpToday();
+  return `<div class="fx-strip"><button type="button" class="fx-pill fl${sk ? '' : ' zero'}" data-act="go" data-view="awards" title="Số ngày học liên tiếp"><span aria-hidden="true">🔥</span>${sk ? `<b>${sk}</b> ngày liên tiếp` : 'Bắt đầu chuỗi ngày'}</button>`
+    + `<button type="button" class="fx-pill rk" data-act="go" data-view="awards" title="Đẳng cấp: ${fmtN(r.xp)} điểm kinh nghiệm${r.to ? `, còn ${fmtN(r.to - r.xp)} điểm nữa lên ${r.next}` : ''}"><b class="jp" lang="ja">${r.name}</b><span class="fx-bar" aria-hidden="true"><i style="width:${r.pc}%"></i></span><small>${r.to ? `${fmtN(r.xp)}/${fmtN(r.to)}` : fmtN(r.xp)}</small></button>`
+    + `<span class="fx-pill xp" title="Điểm kinh nghiệm hôm nay: 3 điểm mỗi thẻ mới, 1 điểm mỗi câu trả lời"><b>+${fmtN(xt)}</b> điểm hôm nay</span></div>`;
+}
+
+/* ---- Tiến độ › Thành tích ---- */
+function viewAwards() {
+  const s = fxStats(), r = rankOf(s.xp), today = studyDate(), N = 14;
+  const days = Array.from({length:N}, (_, i) => addDays(today, i - N + 1)), xs = days.map(d => dayXP(S.log[d])), mx = Math.max(30, ...xs);
+  const bars = days.map((d, i) => `<li class="${d === today ? 'now' : ''}" title="${dmy(d)}: ${xs[i]} điểm"><i style="height:${Math.round(xs[i] / mx * 100)}%"></i><span>${d === today ? 'Nay' : ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][wdOf(d)]}</span></li>`).join('');
+  const sum7 = xs.slice(-7).reduce((a, b) => a + b, 0);
+  const ladder = RANKS.map((x, i) => `<li class="${i < r.n ? 'got' : i === r.n ? 'cur' : ''}" title="${x[0]} (${x[1]}) · từ ${fmtN(rankXP(i))} điểm"><span class="jp" lang="ja">${x[0]}</span></li>`).join('');
+  const got = new Set(BADGES.filter(b => b[4](s)).map(b => b[0]));
+  const badges = BADGES.map(b => `<li class="bdg${got.has(b[0]) ? ' got' : ''}"><span class="bi">${badgeIc(b)}</span><b>${esc(b[2])}</b><small>${esc(b[3])}</small></li>`).join('');
+  const bl = S.tests.filter(t => t && t.k === 'blitz');
+  return `<div class="h-page"><div><h1>Tiến độ</h1><p>Điểm kinh nghiệm, đẳng cấp, huy hiệu và kỷ lục của bạn</p></div></div>${progTabs('awards')}
+    <section class="panel aw-rank"><div class="aw-r1"><div class="aw-seal" aria-hidden="true"><span class="jp" lang="ja">${r.name}</span></div><div class="aw-rt"><p class="small muted">Đẳng cấp hiện tại · <span lang="ja">${r.yomi}</span></p><h2><span class="jp" lang="ja">${r.name}</span> <small>${fmtN(r.xp)} điểm kinh nghiệm</small></h2>
+      <div class="fx-bar big" role="progressbar" aria-valuenow="${r.pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${r.pc}%"></i></div><p class="small">${r.to ? `Còn <b>${fmtN(r.to - r.xp)}</b> điểm nữa lên <b class="jp" lang="ja">${r.next}</b>.` : 'Bạn đã đạt đẳng cao nhất.'} Mỗi thẻ mới 3 điểm, mỗi câu trả lời 1 điểm.</p></div></div>
+      <ol class="aw-ladder" aria-label="Các bậc từ 十級 đến 十段">${ladder}</ol><p class="small muted" style="margin:6px 0 0">Xếp bậc như võ, cờ, thư pháp Nhật: 級 (kyū) đếm lùi từ 十級 đến 一級, sau đó là 段 (dan) từ 初段 đến 十段.</p></section>
+    <div class="grid2" style="margin-top:14px"><section class="panel"><h2>${ic('chart')} Điểm 14 ngày qua<span class="aside">7 ngày gần nhất: ${fmtN(sum7)} điểm</span></h2><ol class="aw-bars">${bars}</ol></section>
+      <section class="panel"><h2>${ic('trophy')} Kỷ lục</h2><ul class="aw-rec"><li><span>🔥 Chuỗi ngày hiện tại</span><b>${s.streak} ngày</b></li><li><span>🏮 Chuỗi ngày dài nhất</span><b>${s.best} ngày</b></li><li><span>⚡ Thử thách 60 giây</span><b>${s.blitz ? fmtN(s.blitz) + ' điểm' : 'chưa chơi'}</b></li><li><span>🔗 Chuỗi đúng dài nhất</span><b>${s.combo ? s.combo + ' câu' : '—'}</b></li><li><span>🎮 Số lượt Thử thách</span><b>${bl.length}</b></li></ul>
+      <div class="row" style="margin-top:12px"><button class="btn btn-pri" data-act="blitz">${ic('bolt')} Thử thách 60 giây</button></div></section></div>
+    <section class="panel" style="margin-top:14px"><h2>${ic('star')} Huy hiệu<span class="aside">${got.size}/${BADGES.length} đã có</span></h2><ul class="aw-bdg">${badges}</ul></section>`;
+}
+
+/* ---- Thử thách 60 giây: answer as many as you can; a run of right answers multiplies the points ---- */
+const BZ = {open:false};
+function bzPool() {
+  const learned = allIds().filter(id => { const a = S.cards[id], w = WORDS.get(id); return a && a[0] && w && w.g !== 'u'; });
+  const hj = HAS_HJ() ? hjAll().filter(c => { const a = S.cards[hjId(c)]; return a && a[0]; }) : [];
+  return {words:learned.length >= 12 ? learned : allIds().slice(0, 40), hj, starter:learned.length < 12};
+}
+function bzQ() {
+  const P = BZ.pool, r = Math.random();
+  if (P.hj.length >= 6 && r < .25) { const c = P.hj[Math.floor(Math.random() * P.hj.length)], q = hjQ(Math.random() < .55 ? 'hv' : 'hk', HJ().map.get(c), P.hj.length >= 12 ? P.hj : hjAll()); if (q) return {id:q.id, ask:q.ask, sent:q.sent, opts:q.opts.map(o => ({t:o.t, ok:o.ok})), jp:q.jp, hk:q.type === 'hk'}; }
+  for (let tries = 0; tries < 12; tries++) {
+    const id = P.words[Math.floor(Math.random() * P.words.length)], w = WORDS.get(id); if (!w || id === BZ.last) continue;
+    const k = Math.random();
+    if (k < .45) { const q = QGEN.mean(w, P.words); if (q) return {id, ask:'Nghĩa của từ này?', sent:`<span class="bz-w jp" lang="ja">${esc(w.w)}</span>${w.w !== w.k ? `<small class="bz-k jp" lang="ja">${esc(w.k)}</small>` : ''}`, opts:q.opts.map(o => ({t:o.t, ok:o.ok})), jp:false}; }
+    if (k < .75) { const ds = sameFam(w, 3, P.words); if (ds.length >= 3) return {id, ask:'Từ nào có nghĩa này?', sent:`<span class="bz-m">${esc(w.m)}</span>`, opts:shuffle([{t:w.w, ok:true}, ...ds.map(d => ({t:WORDS.get(d).w, ok:false}))]), jp:true}; }
+    if (hasKanji(w)) { const tr = pickTraps(readingTraps(w), 3); if (tr.length >= 3) return {id, ask:'Từ này đọc thế nào?', sent:`<span class="bz-w jp" lang="ja">${esc(w.w)}</span>`, opts:shuffle([{t:normKana(w.k), ok:true}, ...tr.map(([s]) => ({t:s, ok:false}))]), jp:true}; }
+  }
+  const id = P.words[0], w = WORDS.get(id), q = QGEN.mean(w, allIds());
+  return {id, ask:'Nghĩa của từ này?', sent:`<span class="bz-w jp" lang="ja">${esc(w.w)}</span>`, opts:q ? q.opts.map(o => ({t:o.t, ok:o.ok})) : [{t:w.m, ok:true}], jp:false};
+}
+function bzOpen() {
+  if (SES) exitStudy(); closeModal(); hideTip();
+  Object.assign(BZ, {open:true, ph:'ready', pool:bzPool()});
+  const el = $('#blitz'); el.hidden = false; document.body.style.overflow = 'hidden';
+  bzRender();
+}
+const bzBest = () => Math.max(0, ...S.tests.filter(t => t && t.k === 'blitz').map(t => +t.s || 0));
+function bzStart() {
+  Object.assign(BZ, {ph:'count', n3:3, score:0, combo:0, max:0, n:0, ok:0, miss:[], picked:null, last:'', best:bzBest()});
+  bzRender();
+  const tick = () => { if (!BZ.open || BZ.ph !== 'count') return; BZ.n3--; if (BZ.n3 > 0) { fxSound('tick'); bzRender(); setTimeout(tick, 600); } else { BZ.ph = 'play'; BZ.t0 = Date.now(); BZ.end = BZ.t0 + 60000; BZ.q = bzQ(); bzRender(); BZ.iv = setInterval(bzTick, 100); } };
+  fxSound('tick'); setTimeout(tick, 600);
+}
+function bzTick() {
+  if (!BZ.open || BZ.ph !== 'play') { clearInterval(BZ.iv); return; }
+  const left = Math.max(0, BZ.end - Date.now()), bar = $('#bzbar'), sec = $('#bzsec');
+  if (bar) bar.style.width = (left / 600) + '%';
+  const s = Math.ceil(left / 1000); if (sec && sec.textContent !== String(s)) { sec.textContent = s; if (s <= 5 && s > 0) fxSound('tick'); }
+  if (!left) bzFinish();
+}
+const bzMult = c => c >= 20 ? 4 : c >= 10 ? 3 : c >= 5 ? 2 : 1;
+function bzPick(i) {
+  if (!BZ.open || BZ.ph !== 'play' || BZ.picked != null) return;
+  const o = BZ.q.opts[i]; if (!o) return;
+  BZ.picked = i; BZ.n++;
+  if (o.ok) { BZ.ok++; BZ.combo++; BZ.max = Math.max(BZ.max, BZ.combo); BZ.score += 10 * bzMult(BZ.combo); fxSound(BZ.combo % 5 === 0 ? 'combo' : 'ok'); }
+  else { BZ.combo = 0; if (!BZ.miss.includes(BZ.q.id)) BZ.miss.push(BZ.q.id); fxSound('bad'); }
+  bzRender();
+  setTimeout(() => { if (!BZ.open || BZ.ph !== 'play') return; BZ.last = BZ.q.id; BZ.q = bzQ(); BZ.picked = null; bzRender(); }, o.ok ? 260 : 900);
+}
+function bzFinish() {
+  clearInterval(BZ.iv); if (BZ.ph !== 'play') return;
+  BZ.ph = 'end';
+  const day = studyDate(), L = S.log[day] || (S.log[day] = [0, 0, 0, 0]);
+  L[1] += BZ.n; L[2] += BZ.n - BZ.ok; L[3] = Math.round((L[3] || 0) + 60);
+  BZ.rec = BZ.score > BZ.best && BZ.score > 0;
+  S.tests.push({d:day, n:BZ.n, ok:BZ.ok, at:now(), k:'blitz', s:BZ.score, c:BZ.max}); touch('meta');
+  bzRender();
+  if (BZ.rec) fxCelebrate('Kỷ lục mới!', `Thử thách 60 giây: ${fmtN(BZ.score)} điểm`, '<span aria-hidden="true">⚡</span>');
+}
+function bzClose() {
+  if (!BZ.open) return; clearInterval(BZ.iv);
+  if (BZ.ph === 'play') bzFinish();
+  BZ.open = false; const el = $('#blitz'); el.hidden = true; el.innerHTML = ''; document.body.style.overflow = '';
+  fxCheck(); if (!SES) render();
+}
+function bzRender() {
+  const el = $('#blitz'); if (!el || !BZ.open) return;
+  const top = `<div class="s-top"><div class="wrap s-top-in"><button class="icon-btn" data-act="bzclose" aria-label="Đóng">${ic('close')}</button><div class="s-title"><b>Thử thách 60 giây</b><div class="s-prog bz-prog"><i id="bzbar" style="width:${BZ.ph === 'play' ? Math.max(0, BZ.end - Date.now()) / 600 : BZ.ph === 'end' ? 0 : 100}%"></i></div></div><button class="icon-btn tog${fxSnd() ? ' on' : ''}" data-act="fxsnd" aria-pressed="${fxSnd()}" aria-label="Âm thanh hiệu ứng" title="Âm thanh hiệu ứng">${ic('speaker')}</button></div></div>`;
+  if (BZ.ph === 'ready') {
+    const P = BZ.pool, best = bzBest();
+    el.innerHTML = top + `<div class="s-body"><div class="s-body-in"><div class="bz-ready"><div class="bz-big" aria-hidden="true">⚡</div><h2>Trả lời nhanh nhiều câu nhất trong 60 giây</h2><p>Nghĩa của từ, chọn từ theo nghĩa, cách đọc${P.hj.length >= 6 ? ', chữ Hán' : ''}. Đúng liền 5 câu được nhân đôi điểm, 10 câu nhân ba, 20 câu nhân bốn. Sai thì chuỗi về 0.</p>
+      <p class="small muted">${P.starter ? `Bạn mới học ${allIds().filter(id => S.cards[id] && S.cards[id][0]).length} từ nên câu hỏi lấy từ 40 từ đầu của giáo trình.` : `Câu hỏi lấy từ ${fmtN(P.words.length)} từ${P.hj.length ? ` và ${P.hj.length} chữ Hán` : ''} bạn đã học.`}${best ? ` Kỷ lục của bạn: <b>${fmtN(best)}</b> điểm.` : ''}</p>
+      <button class="btn btn-pri btn-big" data-act="bzgo" id="bzgo">${ic('play')} Bắt đầu <kbd>Enter</kbd></button><p class="small muted">Phím <kbd>1</kbd>–<kbd>4</kbd> để chọn nhanh.</p></div></div></div>`;
+    const g = $('#bzgo'); if (g) g.focus({preventScroll:true}); return;
+  }
+  if (BZ.ph === 'count') { el.innerHTML = top + `<div class="s-body"><div class="s-body-in"><div class="bz-count" aria-live="assertive">${BZ.n3}</div></div></div>`; return; }
+  if (BZ.ph === 'end') {
+    const acc = BZ.n ? Math.round(BZ.ok / BZ.n * 100) : 0;
+    const miss = BZ.miss.map(id => { if (isHan(id)) { const k = hjOf(id); return k ? `<button class="wchip s-learn" data-act="hjshow" data-c="${esc(k.c)}"><span class="jp">${esc(k.c)}</span> <small class="muted">${esc(k.hv || '国字')}</small></button>` : ''; } const w = WORDS.get(id); return w ? `<button class="wchip s-learn" data-act="word" data-id="${esc(id)}"><span class="jp">${esc(w.w)}</span> <small class="muted">${esc(w.m)}</small></button>` : ''; }).join('');
+    el.innerHTML = top + `<div class="s-body"><div class="s-body-in"><div class="done bz-end"><div class="score" style="--p:${acc}"><div><b>${fmtN(BZ.score)}</b><span>điểm</span></div></div><h2>${BZ.rec ? 'Kỷ lục mới!' : BZ.score >= BZ.best * .8 && BZ.best ? 'Gần chạm kỷ lục!' : 'Hết giờ!'}</h2>
+      <div class="dgrid"><div><b>${BZ.ok}/${BZ.n}</b><span>câu đúng (${acc}%)</span></div><div><b>${BZ.max}</b><span>chuỗi đúng dài nhất</span></div><div><b>${fmtN(Math.max(BZ.best, BZ.score))}</b><span>kỷ lục</span></div><div><b>+${BZ.n}</b><span>điểm kinh nghiệm</span></div></div>
+      ${miss ? `<p>Các mục trả lời sai: bấm để xem lại.</p><div class="wchips" style="justify-content:center;max-width:560px">${miss}</div>` : '<p>Không sai câu nào!</p>'}
+      <div class="dacts"><button class="btn btn-pri" data-act="bzgo" id="bzagain">${ic('reset')} Chơi lại <kbd>Enter</kbd></button>${BZ.miss.length ? `<button class="btn btn-sec" data-act="bzredo">${ic('layers')} Ôn ${BZ.miss.length} mục sai</button>` : ''}<button class="btn btn-ghost" data-act="bzclose">Đóng</button></div></div></div></div>`;
+    const g = $('#bzagain'); if (g) g.focus({preventScroll:true}); return;
+  }
+  const q = BZ.q, p = BZ.picked, m = bzMult(BZ.combo);
+  const opts = q.opts.map((o, i) => { const cls = p == null ? '' : o.ok ? ' ok' : i === p ? ' bad' : ' dim'; return `<button class="qopt bz-opt${cls}" data-act="bzpick" data-i="${i}"><span class="qn">${i + 1}</span><span class="${q.jp ? 'jp' : ''}"${q.jp ? ' lang="ja"' : ''}>${esc(o.t)}</span></button>`; }).join('');
+  el.innerHTML = top + `<div class="s-body"><div class="s-body-in"><div class="bz-hud"><span class="bz-sec"><b id="bzsec">${Math.ceil(Math.max(0, BZ.end - Date.now()) / 1000)}</b> giây</span><span class="bz-sc"><b>${fmtN(BZ.score)}</b> điểm</span><span class="bz-cb${BZ.combo >= 5 ? ' hot' : ''}">${BZ.combo ? `🔥 ${BZ.combo}` : ''}${m > 1 ? ` <em>×${m}</em>` : ''}</span></div>
+    <div class="quiz bz-q${p != null ? (q.opts[p].ok ? ' good' : ' wrong') : ''}"><p class="qask">${esc(q.ask)}</p><div class="qsent bz-sent">${q.sent}</div><div class="qopts" role="group" aria-label="Các phương án">${opts}</div></div></div></div>`;
+}
+function bzRedo() {
+  const ids = BZ.miss.slice(); bzClose();
+  const ws = ids.filter(id => !isHan(id) && WORDS.has(id)), hs = ids.filter(isHan);
+  const main = [...ws, ...hs.filter(id => S.cards[id])];
+  if (!main.length) { toast('Các mục sai chưa có thẻ để ôn.'); return; }
+  openSession({mode:'practice', title:`Ôn ${main.length} mục sai · Thử thách 60 giây`, main:shuffle(main), learn:[]});
+}
+function bzKey(e) {
+  if (e.key === 'Escape') { e.preventDefault(); bzClose(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (BZ.ph === 'play' && /^[1-4]$/.test(e.key)) { e.preventDefault(); bzPick(+e.key - 1); return; }
+  if ((BZ.ph === 'ready' || BZ.ph === 'end') && e.key === 'Enter') { e.preventDefault(); bzStart(); }
+}
 function deckById(id) {
   id = String(id || ''); let m;
   if (/^kj[34]-\d+$/.test(id)) return hjDeck(id);
@@ -6452,12 +6803,12 @@ function viewToday() {
   const sk = streak(), nP = rows.length;
   const h1 = doneN >= nP ? `Xong cả ${nP} tiết hôm nay` : doneN ? `Còn ${nP - doneN} tiết nữa là xong` : `Hôm nay có ${nP} tiết học`;
   const who = ACC.sess ? givenName(ACC.sess.user.display) : '';
-  const full = doneN >= nP;
+  const full = doneN >= nP; fxDaruma(full);
   const dTip = full ? 'Daruma hôm nay đã đủ hai mắt.' : `Xong cả ${nP} tiết thì Daruma hôm nay được tô nốt mắt còn lại.`;
-  const head = `<div class="td-head"><div class="td-main"><button type="button" class="td-d${full ? ' full' : ''}" data-act="darumatip" title="${dTip}" aria-label="${dTip}">${daruma(full ? 2 : 1)}<i>${doneN}/${nP} tiết</i></button><div><p class="td-date">${WD[wdOf(today)]} · ${dmy(today)}${who ? ' · Chào ' + esc(who) : ''}</p><h1>${h1}</h1><p class="td-sub">${sk > 1 ? `Bạn đã học ${sk} ngày liên tiếp. ` : ''}Làm theo thứ tự từ trên xuống: ôn trước, học mới sau. Mỗi tiết chừng 5 đến 15 phút. <span class="d-tip">${dTip}</span></p></div></div>${countdownBtn()}</div>`;
+  const head = `<div class="td-head"><div class="td-main"><button type="button" class="td-d${full ? ' full' : ''}" data-act="darumatip" title="${dTip}" aria-label="${dTip}">${daruma(full ? 2 : 1)}<i>${doneN}/${nP} tiết</i></button><div><p class="td-date">${WD[wdOf(today)]} · ${dmy(today)}${who ? ' · Chào ' + esc(who) : ''}</p><h1>${h1}</h1><p class="td-sub">Làm lần lượt từ trên xuống: ôn trước, học mới sau. <span class="d-tip">${dTip}</span></p>${fxStrip()}</div></div>${countdownBtn()}</div>`;
   const tt = `<section class="tt" aria-label="Thời khóa biểu hôm nay"><div class="tt-h"><h2>Thời khóa biểu hôm nay</h2><span class="aside">${doneN}/${nP} tiết xong</span><span class="tt-dots" aria-hidden="true">${rows.map((x, i) => `<i class="${i < doneN ? 'on' : ''}"></i>`).join('')}</span></div><div class="tt-cur"><span>Lịch theo giáo trình <b>${esc(curName())}</b> · ${goalLabel(N)} (${dmy(dateOfDay(1))} → ${dmy(dateOfDay(N))}) · ${fmtN(P.ids.length)} từ, ${fmtN(P.gids.length)} mẫu ngữ pháp</span><button class="btn btn-sec btn-sm" data-act="goaledit">${ic('book')} Đổi giáo trình / số ngày</button></div><ol class="tt-list">${rows.join('')}</ol></section>`;
   const pool = allIds().filter(id => S.cards[id]).length, lc = leechCards().length;
-  const quick = `<section class="panel"><h2>${ic('bolt')} Luyện nhanh<span class="aside">không tính vào thời khóa biểu</span></h2><div class="qlinks"><button class="qlink sk-v" data-act="quiz" ${pool >= QUIZ_MIN ? '' : 'disabled'}>${ic('trophy')}<b>Đề từ vựng</b><small>${pool >= QUIZ_MIN ? QUIZ_N + ' câu kiểu JLPT' : 'cần học ' + QUIZ_MIN + ' từ'}</small></button><button class="qlink sk-g" data-act="gquiz">${ic('trophy')}<b>Đề ngữ pháp</b><small>điền mẫu, chọn nghĩa</small></button><button class="qlink sk-k" data-act="practice" data-k="leech" ${lc ? '' : 'disabled'}>${ic('warn')}<b>Thẻ hay quên</b><small>${lc ? lc + ' thẻ' : 'chưa có'}</small></button></div></section>`;
+  const quick = `<section class="panel"><h2>${ic('bolt')} Luyện nhanh<span class="aside">không tính vào thời khóa biểu</span></h2><div class="qlinks"><button class="qlink sk-p" data-act="blitz">${ic('bolt')}<b>Thử thách 60 giây</b><small>${bzBest() ? 'kỷ lục ' + fmtN(bzBest()) + ' điểm' : 'trả lời nhanh, nhân điểm'}</small></button><button class="qlink sk-v" data-act="quiz" ${pool >= QUIZ_MIN ? '' : 'disabled'}>${ic('trophy')}<b>Đề từ vựng</b><small>${pool >= QUIZ_MIN ? QUIZ_N + ' câu kiểu JLPT' : 'cần học ' + QUIZ_MIN + ' từ'}</small></button><button class="qlink sk-g" data-act="gquiz">${ic('trophy')}<b>Đề ngữ pháp</b><small>điền mẫu, chọn nghĩa</small></button><button class="qlink sk-k" data-act="practice" data-k="leech" ${lc ? '' : 'disabled'}>${ic('warn')}<b>Thẻ hay quên</b><small>${lc ? lc + ' thẻ' : 'chưa có'}</small></button></div></section>`;
   return lvAskPanel() + head + installBanner() + spAskPanel() + tt + spPanel() + catchPanel() + `<div class="td-grid"><div class="stack">${decksPanel()}${quick}</div><div class="stack">${darumaWeek()}${weekPanel(d)}</div></div>`;
 }
 function decksPanel() {
@@ -6670,7 +7021,7 @@ function rdPick(qi, oi) {
 }
 
 /* ================= View: Practice ================= */
-const TEST_KIND = {quiz:'Đề từ vựng', gquiz:'Đề ngữ pháp', hquiz:'Luyện nhanh chữ Hán'};
+const TEST_KIND = {quiz:'Đề từ vựng', gquiz:'Đề ngữ pháp', hquiz:'Luyện nhanh chữ Hán', blitz:'Thử thách 60 giây'};
 function viewPractice() {
   const q = todayQueue(), nRev = q.rev.length + q.learn.length + q.kNew.length;
   const pool = allIds().filter(id => S.cards[id]).length, lc = leechCards().length, gL = [...GRAM.keys()].filter(id => S.cards[id] && S.cards[id][0]).length;
@@ -6678,6 +7029,7 @@ function viewPractice() {
   const last = k => { const t = S.tests.filter(x => x && x.k === k).slice(-1)[0]; return t ? ` Lần trước ${t.ok}/${t.n}.` : ''; };
   const card = (sk, icn, title, sub, attrs, dis, n) => `<button class="pcard ${sk}" ${attrs} ${dis ? 'disabled' : ''}><span class="pi">${ic(icn)}</span><b>${title}</b><small>${sub}</small>${n ? `<span class="pn">${n}</span>` : ''}</button>`;
   const cards = [
+    card('sk-p', 'bolt', 'Thử thách 60 giây', `Trả lời nhanh nhiều câu nhất trong 60 giây: nghĩa, chọn từ, cách đọc, chữ Hán. Đúng liền nhiều câu được nhân điểm.${bzBest() ? ' Kỷ lục: ' + fmtN(bzBest()) + ' điểm.' : ''}`, 'data-act="blitz"', false),
     card('sk-p', 'play', 'Ôn thẻ đến hạn', nRev ? 'Từ, ngữ pháp và chữ Hán đã đến ngày ôn, trộn chung một lượt.' : 'Chưa có thẻ nào đến hạn.', 'data-act="today" data-k="rev"', !nRev, nRev || ''),
     card('sk-p', 'layers', 'Ôn nhiều bộ cùng lúc', act ? 'Chọn vài bộ, thẻ cần ôn được trộn ngẫu nhiên; chỉ bấm Đang học hoặc Đã nhớ.' : 'Mở khi bạn đã học ít nhất một bộ.', 'data-act="multi"', !act),
     card('sk-v', 'trophy', 'Trắc nghiệm từ vựng', pool >= QUIZ_MIN ? `${QUIZ_N} câu kiểu JLPT: đọc chữ Hán, chọn chữ Hán, điền từ, chọn nghĩa.${last('quiz')}` : `Mở khi đã học ${QUIZ_MIN} từ (còn ${QUIZ_MIN - pool} từ).`, 'data-act="quiz"', pool < QUIZ_MIN),
@@ -6696,7 +7048,7 @@ function viewPractice() {
 }
 
 /* ================= View: Progress ================= */
-const progTabs = cur => `<div class="segtabs" role="tablist" aria-label="Tiến độ">${[['progress', 'Tổng quan'], ['plan', 'Lịch học']].map(([v, l]) => `<button class="segt" role="tab" data-act="go" data-view="${v}" aria-selected="${cur === v}">${l}</button>`).join('')}</div>`;
+const progTabs = cur => `<div class="segtabs" role="tablist" aria-label="Tiến độ">${[['progress', 'Tổng quan'], ['plan', 'Lịch học'], ['awards', 'Thành tích']].map(([v, l]) => `<button class="segt" role="tab" data-act="go" data-view="${v}" aria-selected="${cur === v}">${l}</button>`).join('')}</div>`;
 function skillTiles() {
   const all = statsOf(allIds()), gL = [...GRAM.keys()].filter(id => S.cards[id] && S.cards[id][0]).length, rdN = Object.keys(readDone()).filter(k => READS.has(k)).length, ks = kStats();
   const t = (sk, kj, l, a, b, u) => `<div class="skc ${sk}"><div class="k"><span class="kj" lang="ja">${kj}</span>${l}</div><div class="v">${fmtN(a)} <small>/ ${fmtN(b)} ${u}</small></div><div class="bar" role="img" aria-label="${l}: ${a} trên ${b} ${u}"><i style="width:${b ? Math.min(100, a / b * 100) : 0}%"></i></div></div>`;
@@ -7061,6 +7413,12 @@ const ACT = {
   hlprev: () => hlPrev(),
   hlpick: el => hlPick(+el.dataset.i),
   hlclose: () => hlClose(),
+  blitz: () => bzOpen(),
+  bzgo: () => bzStart(),
+  bzpick: el => bzPick(+el.dataset.i),
+  bzclose: () => bzClose(),
+  bzredo: () => bzRedo(),
+  fxsnd: el => { FXS.snd = !fxSnd(); fxSave(); el.classList.toggle('on', fxSnd()); el.setAttribute('aria-pressed', fxSnd()); if (fxSnd()) fxSound('ok'); },
   deckmore: () => { UI.deckLimit = (UI.deckLimit || 200) + 200; render(); },
   deckstop: el => { if (!armed(el)) return; const d = deckById(el.dataset.id); if (!d) return; const k = ownLearned(d); stopDeck(d.id); toast(d.own ? `Đã đặt lại ${k} thẻ bổ sung của ${d.title}` : `Đã dừng học ${d.title}: xóa tiến độ ${k} thẻ`); render(); },
   browse: el => startBrowse(el.dataset.id),
@@ -7121,6 +7479,8 @@ document.addEventListener('change', e => {
   else if (t.id === 'setVoice') { lsSet(LS_VOICE, t.value); pickVoice(); t.blur(); render(); speak(SAY_TEST); toast('Giọng đọc: ' + (useRec() ? REC_LABEL : voiceLabel(JA_VOICE))); }
   else if (t.id === 'setKOn' || t.id === 'setTypeK' || t.id === 'setShuffle' || t.id === 'setListen') { const k = {setKOn:'kOn', setTypeK:'typeK', setShuffle:'shuffle', setListen:'listen'}[t.id]; S.settings[k] = t.checked; S.settings.upd = now(); touch('meta'); toast('Đã lưu cài đặt'); }
   else if (t.id === 'setDeckNew') { const v = Math.max(1, Math.min(100, parseInt(t.value, 10) || 10)); t.value = v; S.settings.deckNew = v; S.settings.upd = now(); touch('meta'); toast('Đã lưu: tối đa ' + v + ' thẻ mới mỗi lần luyện bộ thẻ'); }
+  else if (t.id === 'setFxSnd') { FXS.snd = t.checked; fxSave(); if (t.checked) fxSound('ok'); }
+  else if (t.id === 'setFxAnim') { FXS.anim = t.checked; fxSave(); if (t.checked) fxConfetti(); }
   else if (t.id === 'setHj') { const v = Math.max(0, Math.min(30, parseInt(t.value, 10) || 0)); t.value = v; PS().hj = v; S.settings.upd = now(); touch('meta'); toast(v ? 'Đã lưu: ' + v + ' chữ Hán mới mỗi ngày' : 'Đã tắt tiết Chữ Hán ở trang Hôm nay'); }
   else if (t.id === 'setKPer') { const v = Math.max(0, Math.min(100, parseInt(t.value, 10) || 0)); t.value = v; S.settings.kPerDay = v; S.settings.upd = now(); touch('meta'); toast('Đã lưu: tối đa ' + v + ' thẻ chữ Hán mới mỗi ngày'); }
   else if (t.id === 'admSelf') { admRun({a:'adminCfg', selfReg:t.checked}, t.checked ? 'Đã bật tự đăng ký' : 'Đã tắt tự đăng ký').then(r => { if (r) ADM.cfg = r.cfg; else t.checked = !t.checked; }); }
@@ -7134,6 +7494,7 @@ document.addEventListener('keydown', e => {
   if (tg && tg.classList && tg.classList.contains('fchk') && e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
   if (tg.closest && tg.closest('input,textarea,select')) return;
   if (!$('#modal').hidden) { if (e.key === 'Escape') closeModal(); return; }
+  if (BZ.open) { bzKey(e); return; }
   if (HL.open) { hlKey(e); return; }
   if (SP.open) { spKey(e); return; }
   if (VW.open) { vwKey(e); return; }
