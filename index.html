@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="google-site-verification" content="le9jQVmBJsoRbnAlUqIXqvBY6fw5QW9MPQTZ9NMIPzM">
 <link rel="manifest" href="manifest.webmanifest">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Daruma N3", "alternateName": ["Daruma N4", "N3 Nihongo Go", "MIMIKARA N3 Flashcard"], "url": "https://tranhuutai1803-cloud.github.io/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": ["vi", "ja"], "description": "Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riêng hai trình độ N4 và N3 (bấm chọn trình độ cần học). Thời khóa biểu mỗi ngày; N3 có 1.161 từ vựng và 164 thẻ ngữ pháp (theo Mimikara và dàn bài Shinkanzen), N4 có 791 từ vựng và 95 thẻ ngữ pháp xếp theo thứ tự 25 bài 26–50. Đọc hiểu N3 học kèm sách Shinkanzen (72 bài: từ vựng, ngữ pháp, đáp án và giải thích). Chọn giáo trình và số ngày để lên lịch học; flashcard lặp lại ngắt quãng, Hán Việt, furigana, thẻ chữ Hán, trắc nghiệm từ vựng và ngữ pháp. Học trên điện thoại hoặc máy tính, có tài khoản để đồng bộ tiến độ.", "softwareVersion": "1.5", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Daruma N3", "alternateName": ["Daruma N4", "N3 Nihongo Go", "MIMIKARA N3 Flashcard"], "url": "https://tranhuutai1803-cloud.github.io/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": ["vi", "ja"], "description": "Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riêng hai trình độ N4 và N3 (bấm chọn trình độ cần học). Thời khóa biểu mỗi ngày; N3 có 1.161 từ vựng và 164 thẻ ngữ pháp (theo Mimikara và dàn bài Shinkanzen), N4 có 791 từ vựng và 95 thẻ ngữ pháp xếp theo thứ tự 25 bài 26–50. Đọc hiểu N3 học kèm sách Shinkanzen (72 bài: từ vựng, ngữ pháp, đáp án và giải thích). Chọn giáo trình và số ngày để lên lịch học; flashcard lặp lại ngắt quãng, Hán Việt, furigana, thẻ chữ Hán, trắc nghiệm từ vựng và ngữ pháp. Học trên điện thoại hoặc máy tính, có tài khoản để đồng bộ tiến độ.", "softwareVersion": "1.6", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}</script>
 <script>window.MMK_SERVER = "https://script.google.com/macros/s/AKfycbxplbNcR2JKVCaU0STY8ZG1f55cYr7YzoacVLbtRZrfuSxj7m7t16ZOMFjCPZcwNleAQw/exec";</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1874,13 +1874,28 @@ body.gate .lvpill,body.gate .lvsw,body.one-level .lvpill,body.one-level .lvsw{di
 @keyframes bzshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){.bz-q.wrong .qsent{animation:none}}
 @media (max-width:560px){.bz-w{font-size:36px}.aw-seal{width:76px;height:76px}.aw-seal span{font-size:24px}.aw-bars{height:120px}.fx-pill{font-size:12.5px;padding:3px 10px}}
+/* ================= v1.6: Luyện nghe ================= */
+#lsn .s-body-in{max-width:720px}
+.ls-play{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 16px}
+.ls-play .bigplay{--wc:var(--wu)}
+.ls-play small{color:var(--muted);font-size:12.5px}
+.ls-ans{display:flex;align-items:center;gap:10px;margin-top:8px;text-align:left}
+.ls-ans b{font-size:24px;font-weight:400}
+.ls-ans .ls-k{font-size:16px;color:var(--ink-2);margin-left:4px}
+.ls-ans small{display:block;color:var(--ink-2);font-size:14px}
+.ls-form{margin:0 auto 12px}
+.ls-sent{text-align:center;margin:4px 0 0;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.ls-sent .jp{font-size:26px;line-height:2}
+.ls-sent small{display:block;font-size:15px;color:var(--ink-2)}
+.ls-sent p{margin:8px 0 0}
+@media (max-width:560px){.ls-sent .jp{font-size:22px}}
 </style>
 </head>
 <body>
 <noscript><div style="max-width:640px;margin:40px auto;padding:0 16px;font:16px/1.6 system-ui;color:#eee"><h1>Daruma N3</h1><p>Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riêng hai trình độ N4 và N3 (bấm chọn trình độ cần học). Thời khóa biểu mỗi ngày; N3 có 1.161 từ vựng và 164 thẻ ngữ pháp (theo Mimikara và dàn bài Shinkanzen), N4 có 791 từ vựng và 95 thẻ ngữ pháp xếp theo thứ tự 25 bài 26–50. Đọc hiểu N3 học kèm sách Shinkanzen (72 bài: từ vựng, ngữ pháp, đáp án và giải thích). Chọn giáo trình và số ngày để lên lịch học; flashcard lặp lại ngắt quãng, Hán Việt, furigana, thẻ chữ Hán, trắc nghiệm từ vựng và ngữ pháp. Học trên điện thoại hoặc máy tính, có tài khoản để đồng bộ tiến độ.</p><p>Hãy bật JavaScript để dùng ứng dụng.</p></div></noscript>
 <div id="app">
   <aside class="side" id="side">
-    <button class="brand" data-act="go" data-view="today" aria-label="Daruma N3 — về trang Hôm nay"><span class="seal" aria-hidden="true"><svg class="daruma" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C16 4 6 16.5 6 33c0 16 10.5 27 26 27s26-11 26-27C58 16.5 48 4 32 4z" fill="#d3311f"/><path d="M32 60c-9.4 0-17-3.9-21.6-10.4C16.6 53.6 24 55.6 32 55.6s15.4-2 21.6-6C49 56.1 41.4 60 32 60z" fill="#000" opacity=".18"/><path d="M32 12.5c-11.2 0-19 6.7-19 16S20.8 43.5 32 43.5s19-5.7 19-15-7.8-16-19-16z" fill="#f6e3c5"/><path d="M16 20.2c3.2-3.4 8.4-4 12-1.3M48 20.2c-3.2-3.4-8.4-4-12-1.3" fill="none" stroke="#1d1a22" stroke-width="2.5" stroke-linecap="round"/><circle cx="23.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27.4" r="3.6" fill="#1d1a22"/><path d="M32 30v4M27.2 38c3.2 1.7 6.4 1.7 9.6 0M17.5 33.5c2.4 2.3 5 3 7.6 2.5M46.5 33.5c-2.4 2.3-5 3-7.6 2.5" fill="none" stroke="#1d1a22" stroke-width="1.7" stroke-linecap="round"/><path d="M21 48.5c3.4-2.2 7-3.3 11-3.3s7.6 1.1 11 3.3M27 51.5v4.5M32 50.5v6M37 51.5v4.5" fill="none" stroke="#f0c04a" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Daruma N3</b><small>Học JLPT N3 mỗi ngày <em class="ver">v1.5</em></small></span></button>
+    <button class="brand" data-act="go" data-view="today" aria-label="Daruma N3 — về trang Hôm nay"><span class="seal" aria-hidden="true"><svg class="daruma" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C16 4 6 16.5 6 33c0 16 10.5 27 26 27s26-11 26-27C58 16.5 48 4 32 4z" fill="#d3311f"/><path d="M32 60c-9.4 0-17-3.9-21.6-10.4C16.6 53.6 24 55.6 32 55.6s15.4-2 21.6-6C49 56.1 41.4 60 32 60z" fill="#000" opacity=".18"/><path d="M32 12.5c-11.2 0-19 6.7-19 16S20.8 43.5 32 43.5s19-5.7 19-15-7.8-16-19-16z" fill="#f6e3c5"/><path d="M16 20.2c3.2-3.4 8.4-4 12-1.3M48 20.2c-3.2-3.4-8.4-4-12-1.3" fill="none" stroke="#1d1a22" stroke-width="2.5" stroke-linecap="round"/><circle cx="23.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27.4" r="3.6" fill="#1d1a22"/><path d="M32 30v4M27.2 38c3.2 1.7 6.4 1.7 9.6 0M17.5 33.5c2.4 2.3 5 3 7.6 2.5M46.5 33.5c-2.4 2.3-5 3-7.6 2.5" fill="none" stroke="#1d1a22" stroke-width="1.7" stroke-linecap="round"/><path d="M21 48.5c3.4-2.2 7-3.3 11-3.3s7.6 1.1 11 3.3M27 51.5v4.5M32 50.5v6M37 51.5v4.5" fill="none" stroke="#f0c04a" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Daruma N3</b><small>Học JLPT N3 mỗi ngày <em class="ver">v1.6</em></small></span></button>
     <div class="lvsw" id="lvSide" role="group" aria-label="Chọn trình độ học"><button type="button" data-act="lv" data-lv="n4" aria-pressed="false"><b>N4</b><small>Sơ cấp</small></button><button type="button" data-act="lv" data-lv="n3" aria-pressed="true"><b>N3</b><small>Trung cấp</small></button></div>
     <nav class="tabs" id="tabs" aria-label="Điều hướng"></nav>
     <div class="side-foot" id="sideFoot"></div>
@@ -1888,7 +1903,7 @@ body.gate .lvpill,body.gate .lvsw,body.one-level .lvpill,body.one-level .lvsw{di
   <div class="page">
     <header class="top">
       <div class="wrap top-in">
-        <button class="brand" data-act="go" data-view="today" aria-label="Daruma N3 — về trang Hôm nay"><span class="seal" aria-hidden="true"><svg class="daruma" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C16 4 6 16.5 6 33c0 16 10.5 27 26 27s26-11 26-27C58 16.5 48 4 32 4z" fill="#d3311f"/><path d="M32 60c-9.4 0-17-3.9-21.6-10.4C16.6 53.6 24 55.6 32 55.6s15.4-2 21.6-6C49 56.1 41.4 60 32 60z" fill="#000" opacity=".18"/><path d="M32 12.5c-11.2 0-19 6.7-19 16S20.8 43.5 32 43.5s19-5.7 19-15-7.8-16-19-16z" fill="#f6e3c5"/><path d="M16 20.2c3.2-3.4 8.4-4 12-1.3M48 20.2c-3.2-3.4-8.4-4-12-1.3" fill="none" stroke="#1d1a22" stroke-width="2.5" stroke-linecap="round"/><circle cx="23.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27.4" r="3.6" fill="#1d1a22"/><path d="M32 30v4M27.2 38c3.2 1.7 6.4 1.7 9.6 0M17.5 33.5c2.4 2.3 5 3 7.6 2.5M46.5 33.5c-2.4 2.3-5 3-7.6 2.5" fill="none" stroke="#1d1a22" stroke-width="1.7" stroke-linecap="round"/><path d="M21 48.5c3.4-2.2 7-3.3 11-3.3s7.6 1.1 11 3.3M27 51.5v4.5M32 50.5v6M37 51.5v4.5" fill="none" stroke="#f0c04a" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Daruma N3</b><small>Học JLPT N3 mỗi ngày <em class="ver">v1.5</em></small></span></button>
+        <button class="brand" data-act="go" data-view="today" aria-label="Daruma N3 — về trang Hôm nay"><span class="seal" aria-hidden="true"><svg class="daruma" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C16 4 6 16.5 6 33c0 16 10.5 27 26 27s26-11 26-27C58 16.5 48 4 32 4z" fill="#d3311f"/><path d="M32 60c-9.4 0-17-3.9-21.6-10.4C16.6 53.6 24 55.6 32 55.6s15.4-2 21.6-6C49 56.1 41.4 60 32 60z" fill="#000" opacity=".18"/><path d="M32 12.5c-11.2 0-19 6.7-19 16S20.8 43.5 32 43.5s19-5.7 19-15-7.8-16-19-16z" fill="#f6e3c5"/><path d="M16 20.2c3.2-3.4 8.4-4 12-1.3M48 20.2c-3.2-3.4-8.4-4-12-1.3" fill="none" stroke="#1d1a22" stroke-width="2.5" stroke-linecap="round"/><circle cx="23.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27" r="6.4" fill="#fffaf0" stroke="#1d1a22" stroke-width="1.3"/><circle cx="40.5" cy="27.4" r="3.6" fill="#1d1a22"/><path d="M32 30v4M27.2 38c3.2 1.7 6.4 1.7 9.6 0M17.5 33.5c2.4 2.3 5 3 7.6 2.5M46.5 33.5c-2.4 2.3-5 3-7.6 2.5" fill="none" stroke="#1d1a22" stroke-width="1.7" stroke-linecap="round"/><path d="M21 48.5c3.4-2.2 7-3.3 11-3.3s7.6 1.1 11 3.3M27 51.5v4.5M32 50.5v6M37 51.5v4.5" fill="none" stroke="#f0c04a" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Daruma N3</b><small>Học JLPT N3 mỗi ngày <em class="ver">v1.6</em></small></span></button>
         <button class="srch" data-act="search" aria-label="Tra cứu từ vựng, ngữ pháp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Tra từ, chữ Hán, ngữ pháp…</span><kbd>/</kbd></button>
         <div class="tright"><button class="lvpill" id="lvTop" type="button" data-act="lvopen" aria-haspopup="dialog" aria-label="Chọn trình độ: đang học N3"><span id="lvTopT">N3</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><button class="acctbtn reg" id="regBtn" data-act="register" hidden>Đăng ký</button><button class="acctbtn" id="acctBtn" data-act="acct" hidden></button><button class="sync" id="sync" data-act="go" data-view="settings" data-s="connecting" aria-label="Trạng thái lưu dữ liệu"></button></div>
       </div>
@@ -1898,7 +1913,7 @@ body.gate .lvpill,body.gate .lvsw,body.one-level .lvpill,body.one-level .lvsw{di
   <nav class="bnav" id="bnav" aria-label="Điều hướng"></nav>
 </div>
 <section id="study" class="study" hidden aria-label="Phiên học flashcard"></section>
-<section id="viewer" class="study" hidden aria-label="Xem ngẫu nhiên"></section><section id="speed" class="study" hidden aria-label="Học tốc độ"></section><section id="hjl" class="study" hidden aria-label="Học chữ Hán"></section><section id="blitz" class="study" hidden aria-label="Thử thách 60 giây"></section>
+<section id="viewer" class="study" hidden aria-label="Xem ngẫu nhiên"></section><section id="speed" class="study" hidden aria-label="Học tốc độ"></section><section id="hjl" class="study" hidden aria-label="Học chữ Hán"></section><section id="blitz" class="study" hidden aria-label="Thử thách 60 giây"></section><section id="lsn" class="study" hidden aria-label="Luyện nghe"></section>
 <div id="modal" class="modal" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="tip" class="tip" role="tooltip"></div>
@@ -1910,11 +1925,15 @@ body.gate .lvpill,body.gate .lvsw,body.one-level .lvpill,body.one-level .lvsw{di
 (() => {
 'use strict';
 /* ================= App identity ================= */
-const APP_VER = '1.5', BUILD = '2026-12-08', FILE_NAME = 'MIMIKARA_N3_Flashcard_v1.5_2026-12-08';
+const APP_VER = '1.6', BUILD = '2026-12-08', FILE_NAME = 'MIMIKARA_N3_Flashcard_v1.6_2026-12-08';
 const WEB_URL = 'https:\/\/tranhuutai1803-cloud.github.io\/';   // public site of the group (accounts live there)
 const APP_NAME = 'Daruma N3';
 const SCHEMA = 1, LS_KEY = 'mimikara-n3-flashcard', LS_UI = 'mimikara-n3-flashcard-ui';
 const CHANGELOG = [
+  {v:'1.6', r:1, d:'08/12/2026', s:'Luyện nghe: mục Nghe hiểu có 4 cách luyện tai bằng giọng đọc ghi sẵn', t:[
+    'Học › Nghe hiểu thành phòng luyện nghe, mỗi lượt 10 câu từ các từ đã học: Nghe chọn nghĩa; Nghe chọn cách đọc (phân biệt trường âm, っ, âm đục, âm ghép); Nghe và gõ (gõ romaji hoặc kana, app chỉ ra lỗi); Nói đuổi (shadowing) các cụm từ thường dùng.',
+    'Nút đồng hồ trên thanh trên bật nghe chậm (0,8 lần), phím R nghe lại. Kết quả lưu ở lịch sử; từ nghe sai ôn lại được ngay. Câu trả lời được tính điểm kinh nghiệm.',
+  ]},
   {v:'1.5', r:1, d:'08/12/2026', s:'Vui học: điểm kinh nghiệm, đẳng cấp 級・段, huy hiệu và Thử thách 60 giây', t:[
     'Điểm kinh nghiệm cho mọi việc học: 3 điểm mỗi thẻ mới, 1 điểm mỗi câu trả lời (ôn thẻ, trắc nghiệm, Học tốc độ, chữ Hán, đọc hiểu). Đẳng cấp xếp như võ, cờ Nhật: từ 十級 lên 一級 rồi 初段 đến 十段.',
     'Trang Hôm nay có dải chuỗi ngày học liên tiếp, đẳng cấp kèm thanh tiến độ và điểm hôm nay. Xong cả thời khóa biểu thì có pháo giấy mừng Daruma đủ hai mắt.',
@@ -4374,6 +4393,7 @@ function viewSettings() {
       <p><b>Thẻ đọc chữ Hán (漢→あ)</b>: khi đã nhớ cách đọc một từ được 3 ngày, ứng dụng mở thêm thẻ ngược. Nhìn chữ Hán, gõ cách đọc bằng romaji (vd <i>goukaku</i>) hoặc kana. Ứng dụng tô chỗ sai và gọi tên lỗi (trường âm, âm ngắt っ, âm đục, âm ghép) — đúng các bẫy của phần 漢字読み.</p>
       <p><b>Chữ Hán</b> (Học › Chữ Hán): ${LEVEL === 'n4' ? '245 chữ N5–N4' : '367 chữ N3'}, chia thành các bộ khoảng 15 chữ. Bấm một chữ để xem âm Hán Việt, nghĩa, âm On/Kun, thứ tự nét (bấm <b>Xem lại thứ tự nét</b> để vẽ lại), <b>chiết tự</b>: chữ được tách thành các phần có hình và nghĩa, cùng câu chuyện giải thích vì sao ghép như vậy. Chữ <b>hình thanh</b> có một phần chỉ nghĩa và một phần gợi âm On: nhớ phần gợi âm là đoán được cách đọc của cả nhóm chữ (青 → 晴 情 精 静). <b>Học chữ mới</b>: xem từng chữ, cứ 5 chữ có một lượt kiểm tra nhanh; chữ sai được xem lại rồi hỏi lại. Chữ đã học được ôn cùng các thẻ khác ở tiết Ôn thẻ đến hạn.</p>
       <p><b>Điểm kinh nghiệm và đẳng cấp</b>: mỗi thẻ mới 3 điểm, mỗi câu trả lời 1 điểm (ôn thẻ, trắc nghiệm, Học tốc độ, chữ Hán, đọc hiểu, Thử thách 60 giây). Đẳng cấp xếp như võ, cờ, thư pháp Nhật: 十級 lên dần tới 一級, rồi 初段 đến 十段. Trang Hôm nay hiện chuỗi ngày học liên tiếp, đẳng cấp và điểm hôm nay; Tiến độ › <b>Thành tích</b> có biểu đồ điểm, kỷ lục và huy hiệu. <b>Thử thách 60 giây</b> (trang Luyện tập): trả lời nhanh nhiều câu nhất, đúng liền 5 câu được nhân đôi điểm.</p>
+      <p><b>Luyện nghe</b> (Học › Nghe hiểu): mỗi lượt 10 câu từ các từ đã học, có giọng đọc ghi sẵn. <b>Nghe chọn nghĩa</b>; <b>Nghe chọn cách đọc</b> giữa các cách đọc gần giống (trường âm, っ, âm đục); <b>Nghe và gõ</b> lại bằng romaji hoặc kana; <b>Nói đuổi</b>: nghe cụm từ rồi nói theo ngay, xem chữ sau khi nói. Nút đồng hồ bật nghe chậm, phím <kbd>R</kbd> nghe lại.</p>
       <p><b>Trắc nghiệm từ vựng</b> (trang Luyện tập): 20 câu trộn 4 dạng từ các từ bạn đã học, có giải thích; từ làm sai tự quay lại lịch học. <b>Từ hay quên</b>: thẻ đã vào lịch ôn mà phải học lại từ 3 lần được gom lại để ôn riêng — hãy bấm <b>Thêm mẹo nhớ</b> ở mặt sau để ghi liên tưởng của riêng bạn.</p>
       <p>Trong phiên học: nút ${ic('shuffle')} trộn lại các thẻ còn lại; nút ${ic('ear')} bật chế độ nghe (mặt trước chỉ phát âm).</p>
       <p><b>Thời khóa biểu</b> (trang Hôm nay): ${HAS_RD() ? 4 : 3} tiết làm theo thứ tự — ôn thẻ đến hạn, từ vựng mới theo lịch, ngữ pháp${HAS_RD() ? ', đọc hiểu' : ''}. Tiết nào xong sẽ được đánh dấu; không bắt buộc làm hết trong một lần ngồi.</p>
@@ -5753,6 +5773,139 @@ function bzKey(e) {
   if (BZ.ph === 'play' && /^[1-4]$/.test(e.key)) { e.preventDefault(); bzPick(+e.key - 1); return; }
   if ((BZ.ph === 'ready' || BZ.ph === 'end') && e.key === 'Enter') { e.preventDefault(); bzStart(); }
 }
+/* ================= v1.6: Luyện nghe (Học › Nghe hiểu) — nghe chọn nghĩa, nghe chọn cách đọc, nghe và gõ, nói đuổi (shadowing) =================
+   Uses the recorded voice of the course (speak / sayOf); one round is 10 items from the words the learner has studied. */
+const LS_MODES = {
+  m:['Nghe chọn nghĩa', 'ear', 'Nghe một từ rồi chọn nghĩa đúng. Luyện nhận ra từ bằng tai, không nhìn chữ.'],
+  r:['Nghe chọn cách đọc', 'speaker', 'Nghe rồi chọn đúng cách đọc giữa các cách đọc gần giống: trường âm, âm ngắt っ, âm đục, âm ghép.'],
+  d:['Nghe và gõ', 'edit', 'Nghe rồi gõ lại bằng romaji hoặc kana. App chỉ ra chỗ sai: thiếu trường âm, thiếu っ, sai âm đục…'],
+  s:['Nói đuổi (shadowing)', 'users', 'Nghe một cụm từ rồi nói theo ngay, bắt chước nhịp và ngữ điệu; xem chữ sau khi nói. Nghe nhiều lần, nói to.'],
+};
+const LSN = {open:false};
+function lsPool() {
+  const learned = allIds().filter(id => { const a = S.cards[id], w = WORDS.get(id); return a && a[0] && w && w.g !== 'u' && w.k; });
+  return learned.length >= 10 ? {ids:learned, starter:false} : {ids:allIds().filter(id => { const w = WORDS.get(id); return w && w.k; }).slice(0, 40), starter:true};
+}
+function lsItems(mode, pool) {
+  const out = [], ids = shuffle(pool.slice());
+  if (mode === 's') {
+    for (const id of ids) { const w = WORDS.get(id); for (const c of shuffle((w.c || []).filter(x => x && x[0] && plainOf(x[0]).length >= 3))) { out.push({id, t:plainOf(c[0]), mk:c[0], vi:c[1] || ''}); break; } if (out.length >= 10) break; }
+    return out;
+  }
+  for (const id of ids) {
+    const w = WORDS.get(id); if (!w) continue;
+    if (mode === 'm') { const ds = sameFam(w, 3, pool); if (ds.length < 3) continue; out.push({id, opts:shuffle([{t:w.m, ok:true}, ...ds.map(d => ({t:WORDS.get(d).m, ok:false}))])}); }
+    else if (mode === 'r') { const tr = pickTraps(readingTraps(w), 3); if (tr.length < 3) continue; out.push({id, opts:shuffle([{t:normKana(w.k), ok:true}, ...tr.map(([s, [, lab]]) => ({t:s, ok:false, note:lab}))])}); }
+    else out.push({id});
+    if (out.length >= 10) break;
+  }
+  return out;
+}
+function lsOpen(mode) {
+  if (!LS_MODES[mode]) return;
+  if (SES) exitStudy(); closeModal(); hideTip();
+  const P = lsPool(), items = lsItems(mode, P.ids);
+  if (items.length < 3) { toast(mode === 's' ? 'Chưa đủ cụm từ có giọng đọc để luyện nói đuổi.' : 'Chưa đủ từ để luyện nghe.'); return; }
+  Object.assign(LSN, {open:true, mode, items, i:0, picked:null, typed:null, shown:false, ok:0, miss:[], starter:P.starter, t0:Date.now(), tl:Date.now(), rate0:RATE, slow:false});
+  const el = $('#lsn'); el.hidden = false; document.body.style.overflow = 'hidden';
+  lsRender(); lsPlay();
+}
+const lsText = it => it.t || sayOf(WORDS.get(it.id));
+function lsPlay() { const it = LSN.items[LSN.i]; if (it && LSN.open) speak(lsText(it)); }
+function lsSlow(btn) { LSN.slow = !LSN.slow; RATE = LSN.slow ? '0.8' : LSN.rate0; if (btn) { btn.classList.toggle('on', LSN.slow); btn.setAttribute('aria-pressed', LSN.slow); } lsPlay(); }
+function lsLog(ok) {
+  const day = studyDate(), L = S.log[day] || (S.log[day] = [0, 0, 0, 0]), t = Date.now();
+  L[1]++; if (!ok) L[2]++; L[3] = Math.round((L[3] || 0) + Math.min(90, (t - LSN.tl) / 1000)); LSN.tl = t; touch('meta');
+}
+function lsPick(i) {
+  if (!LSN.open || LSN.picked != null || !(LSN.mode === 'm' || LSN.mode === 'r')) return;
+  const it = LSN.items[LSN.i], o = it.opts[i]; if (!o) return;
+  LSN.picked = i; if (o.ok) LSN.ok++; else LSN.miss.push(it.id);
+  lsLog(o.ok); fxAnswer(o.ok); lsRender();
+}
+function lsCheck() {
+  if (!LSN.open || LSN.mode !== 'd' || LSN.typed) return;
+  const inp = $('#lsAns'), raw = inp ? inp.value.trim() : '';
+  if (!raw) { if (inp) inp.focus(); return; }
+  const w = WORDS.get(LSN.items[LSN.i].id), ans = normKana(w.k), cands = toKanaAll(raw).map(normKana), ok = cands.includes(ans);
+  const r = ok ? {typed:ans, err:''} : errTypeAll(cands, ans);
+  LSN.typed = {raw, typed:r.typed, ok, err:r.err};
+  if (ok) LSN.ok++; else LSN.miss.push(LSN.items[LSN.i].id);
+  lsLog(ok); fxAnswer(ok); lsRender();
+}
+function lsReveal() { if (!LSN.open || LSN.mode !== 's' || LSN.shown) return; LSN.shown = true; lsRender(); }
+function lsRate(ok) { if (!LSN.open || LSN.mode !== 's' || !LSN.shown || LSN.picked != null) return; LSN.picked = ok ? 1 : 0; if (ok) LSN.ok++; else LSN.miss.push(LSN.items[LSN.i].id); lsLog(ok); lsNext(); }
+function lsNext() {
+  if (!LSN.open) return;
+  const done = LSN.mode === 's' ? LSN.picked != null : LSN.mode === 'd' ? !!LSN.typed : LSN.picked != null;
+  if (!done) return;
+  if (LSN.i + 1 < LSN.items.length) { LSN.i++; LSN.picked = null; LSN.typed = null; LSN.shown = false; lsRender(); lsPlay(); return; }
+  LSN.i = LSN.items.length; LSN.end = true;
+  S.tests.push({d:studyDate(), n:LSN.items.length, ok:LSN.ok, at:now(), k:'listen', m:LSN.mode}); touch('meta');
+  lsRender();
+}
+function lsClose() {
+  if (!LSN.open) return;
+  RATE = LSN.rate0; LSN.open = false; LSN.end = false;
+  const el = $('#lsn'); el.hidden = true; el.innerHTML = ''; document.body.style.overflow = '';
+  try { speechSynthesis.cancel(); } catch (e) {} try { if (REC.el) REC.el.pause(); } catch (e) {}
+  fxCheck(); if (!SES) render();
+}
+function lsRedo() {
+  const ids = [...new Set(LSN.miss)].filter(id => WORDS.has(id)); lsClose();
+  if (!ids.length) return;
+  openSession({mode:'practice', title:`Ôn ${ids.length} từ nghe sai`, main:shuffle(ids), learn:[]});
+}
+function lsWordHtml(w) { return `<div class="ls-ans"><button class="icon-btn" data-act="lsplay" aria-label="Nghe lại">${ic('speaker')}</button><div><b class="jp" lang="ja">${esc(w.w)}</b>${w.w !== w.k ? ` <span class="jp ls-k" lang="ja">${esc(w.k)}</span>` : ''}<small>${esc(w.m)}${w.hv ? ' · ' + esc(w.hv) : ''}</small></div></div>`; }
+function lsRender() {
+  const el = $('#lsn'); if (!el || !LSN.open) return;
+  const M = LS_MODES[LSN.mode], n = LSN.items.length, pc = Math.round(Math.min(LSN.i, n) / n * 100);
+  const top = `<div class="s-top"><div class="wrap s-top-in"><button class="icon-btn" data-act="lsclose" aria-label="Đóng">${ic('close')}</button><div class="s-title"><b>${esc(M[0])}</b><div class="s-prog" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div></div><div class="s-cnts"><span class="cnt vcnt">${Math.min(LSN.i + 1, n)}<small>/${n}</small></span></div><button class="icon-btn tog${LSN.slow ? ' on' : ''}" data-act="lsslow" aria-pressed="${LSN.slow}" aria-label="Nghe chậm" title="Nghe chậm (0,8 lần)">${ic('clock')}</button></div></div>`;
+  if (LSN.end) {
+    const p = Math.round(LSN.ok / n * 100), miss = [...new Set(LSN.miss)].map(id => { const w = WORDS.get(id); return w ? `<button class="wchip s-learn" data-act="word" data-id="${esc(id)}"><span class="jp">${esc(w.w)}</span> <small class="muted">${esc(w.m)}</small></button>` : ''; }).join('');
+    el.innerHTML = top + `<div class="s-body"><div class="s-body-in"><div class="done"><div class="score" style="--p:${p}"><div><b>${LSN.ok}/${n}</b><span>${LSN.mode === 's' ? 'nói kịp' : 'đúng'}</span></div></div><h2>${p >= 90 ? 'Tai rất thính!' : p >= 60 ? 'Khá lắm!' : 'Nghe thêm vài lượt nữa nhé!'}</h2><p>${LSN.mode === 's' ? 'Nói đuổi đều mỗi ngày vài phút giúp nghe nhanh và nói trôi hơn.' : 'Nghe nhiều lần các từ đã học giúp nhận ra từ nhanh hơn khi nghe hội thoại.'}</p>${miss ? `<div class="wchips" style="justify-content:center;max-width:560px">${miss}</div>` : ''}
+      <div class="dacts"><button class="btn btn-pri" data-act="lsopen" data-m="${LSN.mode}" id="lsagain">${ic('reset')} Thêm 10 câu</button>${LSN.miss.length && LSN.mode !== 's' ? `<button class="btn btn-sec" data-act="lsredo">${ic('layers')} Ôn ${new Set(LSN.miss).size} từ sai</button>` : ''}<button class="btn btn-ghost" data-act="lsclose">Đóng</button></div></div></div></div>`;
+    const g = $('#lsagain'); if (g) g.focus({preventScroll:true}); return;
+  }
+  const it = LSN.items[LSN.i], w = WORDS.get(it.id);
+  const play = `<div class="ls-play"><button class="bigplay" data-act="lsplay" aria-label="Nghe lại">${ic('speaker')}</button><small>Bấm để nghe lại · phím <kbd>R</kbd></small></div>`;
+  let body = '', ctl = '';
+  if (LSN.mode === 'm' || LSN.mode === 'r') {
+    const p = LSN.picked;
+    const opts = it.opts.map((o, i) => { const cls = p == null ? '' : o.ok ? ' ok' : i === p ? ' bad' : ' dim'; return `<button class="qopt${cls}" data-act="lspick" data-i="${i}" ${p != null ? 'aria-disabled="true"' : ''}><span class="qn">${i + 1}</span><span class="${LSN.mode === 'r' ? 'jp' : ''}"${LSN.mode === 'r' ? ' lang="ja"' : ''}>${esc(o.t)}</span>${p != null && !o.ok && i === p && o.note ? `<small class="qnote">${esc(o.note)}</small>` : ''}</button>`; }).join('');
+    body = `<p class="qask">${LSN.mode === 'm' ? 'Bạn nghe thấy từ có nghĩa gì?' : 'Bạn nghe thấy cách đọc nào?'}</p>${play}<div class="qopts" role="group" aria-label="Các phương án">${opts}</div>${p != null ? `<div class="qexp ${it.opts[p].ok ? 'ok' : 'bad'}" role="status"><b class="qv">${it.opts[p].ok ? 'Chính xác!' : 'Chưa đúng — đáp án đúng được tô xanh.'}</b>${lsWordHtml(w)}</div>` : ''}`;
+    ctl = p != null ? `<button class="btn flip-main" data-act="lsnext" id="lsgo">${LSN.i + 1 < n ? 'Câu tiếp' : 'Xem kết quả'} <kbd>Enter</kbd></button>` : '<p class="qhint">Chọn đáp án · phím <kbd>1</kbd>–<kbd>4</kbd></p>';
+  } else if (LSN.mode === 'd') {
+    const t = LSN.typed;
+    let res = '';
+    if (t) { if (t.ok) res = `<div class="kres ok">${ic('check')}<div><b>Đúng!</b> <span class="jp">${esc(normKana(w.k))}</span></div></div>`; else { const [a, b2] = lcsMarks(t.typed, normKana(w.k)), junk = /[a-z]/i.test(t.typed); res = `<div class="kres bad">${ic('close')}<div><b>${esc(junk ? 'Chưa đúng — cách gõ chưa thành âm tiếng Nhật' : t.err)}</b><div class="kdiff"><span>Bạn gõ</span><span class="jp ty">${junk ? esc(t.raw) : a || '—'}</span><span>Đúng là</span><span class="jp an">${b2}</span></div></div></div>`; } }
+    body = `<p class="qask">Nghe rồi gõ lại cách đọc (romaji như <i>shuukan</i> hoặc kana).</p>${play}<form class="kform ls-form" data-act="noop" autocomplete="off" novalidate><label class="sr" for="lsAns">Cách đọc bạn nghe được</label><input id="lsAns" class="input jp" lang="ja" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" ${t ? `value="${esc(t.raw)}" disabled` : ''} placeholder="gõ cách đọc…"><button type="button" class="btn btn-sec" data-act="lscheck" ${t ? 'disabled' : ''}>Kiểm tra</button></form>${t ? res + lsWordHtml(w) : ''}`;
+    ctl = t ? `<button class="btn flip-main" data-act="lsnext" id="lsgo">${LSN.i + 1 < n ? 'Câu tiếp' : 'Xem kết quả'} <kbd>Enter</kbd></button>` : '<p class="qhint">Gõ xong nhấn <kbd>Enter</kbd> để kiểm tra</p>';
+  } else {
+    body = `<p class="qask">Nghe rồi nói theo ngay, to và rõ, bắt chước nhịp và ngữ điệu. Nghe lại vài lần cho tới khi nói kịp.</p>${play}${LSN.shown ? `<div class="ls-sent"><div class="jp" lang="ja">${rubyHtml(it.mk)}</div><small>${esc(it.vi)}</small><p class="small muted">Từ: <span class="jp">${esc(w.w)}</span> · ${esc(w.m)}</p></div>` : ''}`;
+    ctl = LSN.shown ? `<div class="rates two"><button class="rate r2" data-act="lsrate" data-v="0"><b>Chưa kịp</b><small>nghe lại sau</small><kbd>1</kbd></button><button class="rate r3" data-act="lsrate" data-v="1"><b>Nói kịp</b><small>câu tiếp</small><kbd>2</kbd></button></div>` : `<button class="btn flip-main" data-act="lsreveal" id="lsgo">${ic('eye')} Xem chữ <kbd>Space</kbd></button>`;
+  }
+  el.innerHTML = top + `<div class="s-body" id="lsbody"><div class="s-body-in"><div class="quiz ls-q"><div class="qhead"><span class="qtag" lang="ja">聴解</span><span class="qtype">${esc(M[0])}${LSN.starter ? ' · 40 từ đầu giáo trình' : ''}</span></div>${body}</div></div></div><div class="s-ctl"><div class="s-ctl-in">${ctl}</div></div>`;
+  const inp = $('#lsAns'); if (inp && !LSN.typed) setTimeout(() => { if (LSN.open) inp.focus({preventScroll:true}); }, 30);
+  const g = $('#lsgo'); if (g && (LSN.mode !== 'd' || LSN.typed)) g.focus({preventScroll:true});
+}
+function lsKey(e) {
+  if (e.target && e.target.id === 'lsAns') { if (e.key === 'Enter') { e.preventDefault(); lsCheck(); } else if (e.key === 'Escape') { e.preventDefault(); lsClose(); } return; }
+  if (e.key === 'Escape') { e.preventDefault(); lsClose(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (LSN.end) return;
+  if (e.key === 'r' || e.key === 'R') { e.preventDefault(); lsPlay(); return; }
+  if ((LSN.mode === 'm' || LSN.mode === 'r') && LSN.picked == null && /^[1-4]$/.test(e.key)) { e.preventDefault(); lsPick(+e.key - 1); return; }
+  if (LSN.mode === 's') { if (!LSN.shown && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); lsReveal(); return; } if (LSN.shown && (e.key === '1' || e.key === '2')) { e.preventDefault(); lsRate(e.key === '2'); return; } return; }
+  if (e.key === 'Enter' || e.key === ' ') { if (e.target.closest && e.target.closest('button') && e.key === ' ') return; e.preventDefault(); lsNext(); }
+}
+/* Học › Nghe hiểu */
+function lsTab() {
+  const P = lsPool(), last = m => { const t = S.tests.filter(x => x && x.k === 'listen' && x.m === m).slice(-1)[0]; return t ? `Lần trước ${t.ok}/${t.n}.` : ''; };
+  const card = m => { const M = LS_MODES[m]; return `<button class="pcard sk-l" data-act="lsopen" data-m="${m}"><span class="pi">${ic(M[1])}</span><b>${esc(M[0])}</b><small>${esc(M[2])} ${last(m)}</small></button>`; };
+  return `<p class="src-note">${ic('info')}<span>Luyện tai bằng giọng đọc tiếng Nhật ghi sẵn của giáo trình, mỗi lượt 10 câu. ${P.starter ? 'Bạn mới học ít từ nên câu hỏi lấy từ 40 từ đầu của giáo trình.' : `Câu hỏi lấy từ ${fmtN(P.ids.length)} từ bạn đã học.`} Nút đồng hồ trên thanh trên bật nghe chậm. Phần nghe hiểu theo dạng đề JLPT (hội thoại, câu hỏi) sẽ bổ sung sau.</span></p>
+    <div class="pgrid">${['m', 'r', 'd', 's'].map(card).join('')}</div>`;
+}
 function deckById(id) {
   id = String(id || ''); let m;
   if (/^kj[34]-\d+$/.test(id)) return hjDeck(id);
@@ -6842,7 +6995,7 @@ function viewCn() {
 function viewLearn() {
   const LTABS = LTABS_(), tab = LTABS.some(x => x[0] === UI.learnTab) ? UI.learnTab : 'v';
   const all = statsOf(allIds()), gL = [...GRAM.keys()].filter(id => S.cards[id] && S.cards[id][0]).length, rdN = Object.keys(readDone()).filter(k => READS.has(k)).length;
-  const sum = {v:`${fmtN(all.seen)}/${fmtN(all.total)} từ`, g:`${gL}/${GRAM.size} thẻ`, r:`${rdDoneN()}/${rdTotal()} bài`, l:'sắp có', k:HAS_HJ() ? `${fmtN(hjLearnedN())}/${fmtN(hjAll().length)} chữ` : '', m:`${CUSTOM_IDS.length} từ · ${starIds().length} đánh dấu`};
+  const sum = {v:`${fmtN(all.seen)}/${fmtN(all.total)} từ`, g:`${gL}/${GRAM.size} thẻ`, r:`${rdDoneN()}/${rdTotal()} bài`, l:'4 cách luyện tai', k:HAS_HJ() ? `${fmtN(hjLearnedN())}/${fmtN(hjAll().length)} chữ` : '', m:`${CUSTOM_IDS.length} từ · ${starIds().length} đánh dấu`};
   const tabs = `<div class="sktabs" role="tablist" aria-label="Kỹ năng">${LTABS.map(([k, sk, kj, l]) => `<button class="sktab ${sk}" role="tab" data-act="libtab" data-k="${k}" aria-selected="${tab === k}"><span class="kj" lang="ja" aria-hidden="true">${kj}</span><b>${l}</b><small>${sum[k]}</small></button>`).join('')}</div>`;
   const n4 = LEVEL === 'n4', bk = n4 ? 'sk' : UI.lbook === 'sk' ? 'sk' : 'mm';
   const bsel = n4 ? '' : `<div class="segtabs" role="tablist" aria-label="Giáo trình">${[['mm', 'Mimikara N3'], ['sk', 'Dàn bài Shinkanzen N3']].map(([k, l]) => `<button class="segt" role="tab" data-act="lbook" data-k="${k}" aria-selected="${bk === k}">${l}</button>`).join('')}</div>`;
@@ -6866,7 +7019,7 @@ function viewLearn() {
   } else if (tab === 'k') {
     body = hjTab();
   } else if (tab === 'l') {
-    body = `<section class="dk-empty"><div class="kj" lang="ja" aria-hidden="true">聴解</div><h2>Nghe hiểu đang được chuẩn bị</h2><p>Nội dung sẽ được bổ sung sau. Khi có, mỗi bài nghe sẽ có câu hỏi, đáp án, lời giải thích và phần từ vựng, ngữ pháp như phần Đọc hiểu.</p></section>`;
+    body = lsTab();
   } else if (tab === 'r' && HAS_DK()) {
     body = dkList();
   } else if (tab === 'r') {
@@ -7021,7 +7174,7 @@ function rdPick(qi, oi) {
 }
 
 /* ================= View: Practice ================= */
-const TEST_KIND = {quiz:'Đề từ vựng', gquiz:'Đề ngữ pháp', hquiz:'Luyện nhanh chữ Hán', blitz:'Thử thách 60 giây'};
+const TEST_KIND = {quiz:'Đề từ vựng', gquiz:'Đề ngữ pháp', hquiz:'Luyện nhanh chữ Hán', blitz:'Thử thách 60 giây', listen:'Luyện nghe'};
 function viewPractice() {
   const q = todayQueue(), nRev = q.rev.length + q.learn.length + q.kNew.length;
   const pool = allIds().filter(id => S.cards[id]).length, lc = leechCards().length, gL = [...GRAM.keys()].filter(id => S.cards[id] && S.cards[id][0]).length;
@@ -7418,6 +7571,16 @@ const ACT = {
   bzpick: el => bzPick(+el.dataset.i),
   bzclose: () => bzClose(),
   bzredo: () => bzRedo(),
+  lsopen: el => lsOpen(el.dataset.m),
+  lsplay: () => lsPlay(),
+  lsslow: el => lsSlow(el),
+  lspick: el => lsPick(+el.dataset.i),
+  lsnext: () => lsNext(),
+  lscheck: () => lsCheck(),
+  lsreveal: () => lsReveal(),
+  lsrate: el => lsRate(el.dataset.v === '1'),
+  lsclose: () => lsClose(),
+  lsredo: () => lsRedo(),
   fxsnd: el => { FXS.snd = !fxSnd(); fxSave(); el.classList.toggle('on', fxSnd()); el.setAttribute('aria-pressed', fxSnd()); if (fxSnd()) fxSound('ok'); },
   deckmore: () => { UI.deckLimit = (UI.deckLimit || 200) + 200; render(); },
   deckstop: el => { if (!armed(el)) return; const d = deckById(el.dataset.id); if (!d) return; const k = ownLearned(d); stopDeck(d.id); toast(d.own ? `Đã đặt lại ${k} thẻ bổ sung của ${d.title}` : `Đã dừng học ${d.title}: xóa tiến độ ${k} thẻ`); render(); },
@@ -7451,6 +7614,7 @@ document.addEventListener('submit', e => {
   const f = e.target;
   if (f.id === 'addForm') { e.preventDefault(); submitForm(); }
   else if (f.id === 'weditForm') { e.preventDefault(); submitEdit(f); }
+  else if (f.classList && f.classList.contains('ls-form')) { e.preventDefault(); lsCheck(); }
   else if (f.classList && f.classList.contains('kform')) { e.preventDefault(); kcheck(); }
   else if (f.id === 'authForm') { e.preventDefault(); doAuth(f, e.submitter); }
   else if (f.id === 'pwForm') { e.preventDefault(); doPasswd(f); }
@@ -7489,6 +7653,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => {
   const tg = e.target;
+  if (LSN.open && $('#modal').hidden) { lsKey(e); return; }
   if (tg && tg.id === 'kAns') { if (e.key === ' ' && !tg.value.trim()) { e.preventDefault(); tg.blur(); flip(); } else if (e.key === 'Escape') { e.preventDefault(); tg.blur(); if (SES) exitStudy(); } return; }
   if (tg && tg.id === 'sq' && e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
   if (tg && tg.classList && tg.classList.contains('fchk') && e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
