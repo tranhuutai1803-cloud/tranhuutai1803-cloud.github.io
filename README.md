@@ -14,6 +14,7 @@ Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riê
 - Vui học: điểm kinh nghiệm cho mọi việc học (3 điểm mỗi thẻ mới, 1 điểm mỗi câu trả lời), đẳng cấp 十級 → 一級 → 初段 → 十段, chuỗi ngày học liên tiếp, 19 huy hiệu, Thử thách 60 giây (trả lời nhanh, đúng liền được nhân điểm), âm thanh và pháo giấy khi ăn mừng (tắt được ở Cài đặt).
 - Luyện nghe (Học › Nghe hiểu): mỗi lượt 10 câu từ các từ đã học, giọng đọc ghi sẵn: nghe chọn nghĩa, nghe chọn cách đọc (trường âm, っ, âm đục), nghe và gõ (app chỉ ra lỗi), nói đuổi (shadowing) cụm từ thường dùng; có nghe chậm.
 - Flashcard lặp lại ngắt quãng: lật thẻ rồi chấm Quên · Khó · Nhớ · Dễ (hoặc Đã biết); tự chọn nội dung mặt trước và mặt sau của thẻ. Thẻ chữ Hán, Hán Việt từng chữ, xem ngẫu nhiên, trắc nghiệm từ vựng và ngữ pháp, tra cứu nhanh.
+- Lịch ôn FSRS-5 (thuật toán Anki đang dùng): mỗi thẻ có độ ổn định và độ khó, hẹn ôn đúng lúc khả năng còn nhớ xuống khoảng 90% (chọn 85/90/95%); ít lượt ôn hơn SM-2 cho cùng mức nhớ. Tắt được ở Cài đặt để dùng lịch SM-2 cũ.
 - Học tốc độ: cách học từ mới thứ hai, bên cạnh flashcard. Học từng phần 10 từ (nhìn chữ Hán đoán cách đọc, nghe và đọc to 3 lần), đọc lại nhiều lượt trong ngày; từ đọc sai vào Sổ từ quên, luyện bằng Nối chữ; học xong, từ vào lịch ôn như thẻ thường. Bảng Tất cả từ: che và hiện chữ theo cột, hàng, từng ô như lấy giấy che vở, có nút nghe từng từ. Ô Học bù có nút Học tốc độ học một lượt tất cả từ của các ngày bị lỡ.
 - Hình liên tưởng: mọi từ vựng có hình ghép từ biểu tượng và một câu liên tưởng (chữ Hán kèm furigana); mọi thẻ ngữ pháp có Mẹo ghi nhớ ngắn để nhớ mẫu và phân biệt mẫu dễ nhầm.
 - Phát âm: mọi từ, cụm từ, câu ví dụ và mẫu ngữ pháp có giọng ghi sẵn VOICEVOX:冥鳴ひまり (cách đọc đối chiếu với furigana); nghe được cả trên máy không có giọng tiếng Nhật.
@@ -22,4 +23,4 @@ Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riê
 
 Nội dung các bộ theo dàn bài Shinkanzen do nhóm tự biên soạn; chỉ dùng thứ tự bài của sách để tiện học song song.
 
-Phiên bản 1.6 · 2026-12-08
+Phiên bản 1.7 · 2026-12-08
