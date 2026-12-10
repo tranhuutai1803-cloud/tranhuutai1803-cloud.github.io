@@ -18,7 +18,7 @@ Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riê
 - Giao diện: Theo máy, Sáng, Tối, Navy ánh kim, Hoa anh đào, Trà xanh, Tranh đêm. Cài đặt có mục Phương pháp học giải thích các cách học trong app và nghiên cứu làm căn cứ.
 - Flashcard lặp lại ngắt quãng: lật thẻ rồi chấm Quên · Khó · Nhớ · Dễ (hoặc Đã biết); tự chọn nội dung mặt trước và mặt sau của thẻ. Thẻ chữ Hán, Hán Việt từng chữ, xem ngẫu nhiên, trắc nghiệm từ vựng và ngữ pháp, tra cứu nhanh.
 - Lịch ôn FSRS-5 (thuật toán Anki đang dùng): mỗi thẻ có độ ổn định và độ khó, hẹn ôn đúng lúc khả năng còn nhớ xuống khoảng 90% (chọn 85/90/95%); ít lượt ôn hơn SM-2 cho cùng mức nhớ. Tắt được ở Cài đặt để dùng lịch SM-2 cũ.
-- Học tốc độ: cách học từ mới thứ hai, bên cạnh flashcard. Học từng phần 10 từ (nhìn chữ Hán đoán cách đọc, nghe và đọc to 3 lần), đọc lại nhiều lượt trong ngày; từ đọc sai vào Sổ từ quên, luyện bằng Nối chữ; học xong, từ vào lịch ôn như thẻ thường. Bảng Tất cả từ: che và hiện chữ theo cột, hàng, từng ô như lấy giấy che vở, có nút nghe từng từ. Ô Học bù có nút Học tốc độ học một lượt tất cả từ của các ngày bị lỡ.
+- Học tốc độ: cách học từ mới thứ hai, bên cạnh flashcard; nút Mặt thẻ chọn mục nào hiện trước và sau khi mở thẻ. Học từng phần 10 từ (nhìn chữ Hán đoán cách đọc, nghe và đọc to 3 lần), đọc lại nhiều lượt trong ngày; từ đọc sai vào Sổ từ quên, luyện bằng Nối chữ; học xong, từ vào lịch ôn như thẻ thường. Bảng Tất cả từ: che và hiện chữ theo cột, hàng, từng ô như lấy giấy che vở, có nút nghe từng từ. Ô Học bù có nút Học tốc độ học một lượt tất cả từ của các ngày bị lỡ.
 - Hình liên tưởng: mọi từ vựng có hình ghép từ biểu tượng và một câu liên tưởng (chữ Hán kèm furigana); mọi thẻ ngữ pháp có Mẹo ghi nhớ ngắn để nhớ mẫu và phân biệt mẫu dễ nhầm.
 - Phát âm: mọi từ, cụm từ, câu ví dụ và mẫu ngữ pháp có giọng ghi sẵn VOICEVOX:冥鳴ひまり (cách đọc đối chiếu với furigana); nghe được cả trên máy không có giọng tiếng Nhật. Từ bạn tự thêm hoặc đã sửa cách đọc: nhấn loa là tải bản ghi cùng giọng rồi lưu trên máy.
 - Khách học ngay, tiến độ lưu trên máy. Thành viên nhóm đăng nhập (mã lớp, tên đăng nhập, mật khẩu) để đồng bộ giữa các máy.
@@ -26,4 +26,4 @@ Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riê
 
 Nội dung các bộ theo dàn bài Shinkanzen do nhóm tự biên soạn; chỉ dùng thứ tự bài của sách để tiện học song song.
 
-Phiên bản 2.8 · 2026-12-10
+Phiên bản 2.9 · 2026-12-10
