@@ -20,10 +20,10 @@ Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riê
 - Lịch ôn FSRS-5 (thuật toán Anki đang dùng): mỗi thẻ có độ ổn định và độ khó, hẹn ôn đúng lúc khả năng còn nhớ xuống khoảng 90% (chọn 85/90/95%); ít lượt ôn hơn SM-2 cho cùng mức nhớ. Tắt được ở Cài đặt để dùng lịch SM-2 cũ.
 - Học tốc độ: cách học từ mới thứ hai, bên cạnh flashcard. Học từng phần 10 từ (nhìn chữ Hán đoán cách đọc, nghe và đọc to 3 lần), đọc lại nhiều lượt trong ngày; từ đọc sai vào Sổ từ quên, luyện bằng Nối chữ; học xong, từ vào lịch ôn như thẻ thường. Bảng Tất cả từ: che và hiện chữ theo cột, hàng, từng ô như lấy giấy che vở, có nút nghe từng từ. Ô Học bù có nút Học tốc độ học một lượt tất cả từ của các ngày bị lỡ.
 - Hình liên tưởng: mọi từ vựng có hình ghép từ biểu tượng và một câu liên tưởng (chữ Hán kèm furigana); mọi thẻ ngữ pháp có Mẹo ghi nhớ ngắn để nhớ mẫu và phân biệt mẫu dễ nhầm.
-- Phát âm: mọi từ, cụm từ, câu ví dụ và mẫu ngữ pháp có giọng ghi sẵn VOICEVOX:冥鳴ひまり (cách đọc đối chiếu với furigana); nghe được cả trên máy không có giọng tiếng Nhật.
+- Phát âm: mọi từ, cụm từ, câu ví dụ và mẫu ngữ pháp có giọng ghi sẵn VOICEVOX:冥鳴ひまり (cách đọc đối chiếu với furigana); nghe được cả trên máy không có giọng tiếng Nhật. Từ bạn tự thêm hoặc đã sửa cách đọc: nhấn loa là tải bản ghi cùng giọng rồi lưu trên máy.
 - Khách học ngay, tiến độ lưu trên máy. Thành viên nhóm đăng nhập (mã lớp, tên đăng nhập, mật khẩu) để đồng bộ giữa các máy.
 - Cài thành ứng dụng trên điện thoại và máy tính ngay từ trang web (Cài đặt › Cài ứng dụng), không cần kho ứng dụng. Máy tính Windows có bộ cài như phần mềm thông thường: [Daruma-N3-Setup.exe](https://github.com/tranhuutai1803-cloud/tranhuutai1803-cloud.github.io/releases/latest/download/Daruma-N3-Setup.exe). Ứng dụng đã cài bắt buộc đăng nhập: mọi tiến độ lưu vào máy chủ của nhóm.
 
 Nội dung các bộ theo dàn bài Shinkanzen do nhóm tự biên soạn; chỉ dùng thứ tự bài của sách để tiện học song song.
 
-Phiên bản 2.7 · 2026-12-10
+Phiên bản 2.8 · 2026-12-10
