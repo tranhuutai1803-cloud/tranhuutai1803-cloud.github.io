@@ -16,7 +16,7 @@ Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riê
 - Luyện nghe (Học › Nghe hiểu): mỗi lượt 10 câu từ các từ đã học, giọng đọc ghi sẵn: nghe chọn nghĩa, nghe chọn cách đọc (trường âm, っ, âm đục), nghe và gõ (app chỉ ra lỗi), nói đuổi (shadowing) cụm từ thường dùng; có nghe chậm.
 - Tranh giấy chiếu sáng: cả trang là một bức tranh giấy cắt nhiều lớp (mây cuộn, trăng, cành mai, hoa anh đào, tử đằng, đèn lồng 合格, Phú Sĩ trong sương, cầu đỏ, sóng, mẫu đơn, hoa cúc) luôn chuyển động: đèn màu trôi, hoa rơi, chim, bướm, sóng, đèn lồng; mỗi trang một màu đèn, khoảng 15 giây đổi màu một lần, chuyển trang có vệt sáng quét. Tranh chỉ vẽ một lần, đổi màu đèn bằng card đồ họa nên app vẫn nhẹ; máy chậm tự bớt chuyển động. Chọn Đầy đủ, Tranh tĩnh hoặc Tắt ở Cài đặt › Giao diện.
 - Giao diện: Theo máy, Sáng, Tối, Navy ánh kim, Hoa anh đào, Trà xanh, Tranh đêm. Cài đặt có mục Phương pháp học giải thích các cách học trong app và nghiên cứu làm căn cứ.
-- Flashcard lặp lại ngắt quãng: lật thẻ rồi chấm Quên · Khó · Nhớ · Dễ (hoặc Đã biết); tự chọn nội dung mặt trước và mặt sau của thẻ. Thẻ chữ Hán, Hán Việt từng chữ, xem ngẫu nhiên, trắc nghiệm từ vựng và ngữ pháp, tra cứu nhanh.
+- Flashcard lặp lại ngắt quãng: lật thẻ (thẻ từ vựng tự đọc từ khi lật) rồi chấm Quên · Khó · Nhớ · Dễ (hoặc Đã biết); tự chọn nội dung mặt trước và mặt sau của thẻ. Thẻ chữ Hán, Hán Việt từng chữ, xem ngẫu nhiên, trắc nghiệm từ vựng và ngữ pháp, tra cứu nhanh.
 - Lịch ôn FSRS-5 (thuật toán Anki đang dùng): mỗi thẻ có độ ổn định và độ khó, hẹn ôn đúng lúc khả năng còn nhớ xuống khoảng 90% (chọn 85/90/95%); ít lượt ôn hơn SM-2 cho cùng mức nhớ. Tắt được ở Cài đặt để dùng lịch SM-2 cũ.
 - Học tốc độ: cách học từ mới thứ hai, bên cạnh flashcard, học ngay trên một bảng chữ to. Từng phần 10 từ: bước Học đọc cả bảng, nghe và đọc to 3 lần; ba lượt sau che sẵn cách đọc, Hán Việt, nghĩa (lượt 2 đọc ngược) để tự kiểm tra, đọc sai bấm Quên. Che và hiện chữ theo cột, hàng, từng ô như lấy giấy che vở, tự sắp thứ tự cột, xáo trộn thứ tự từ, nút Đã nhớ đưa từ đã thuộc vào lịch ôn và bỏ khỏi bài. Đọc lại nhiều lượt trong ngày cũng trên bảng; từ đọc sai vào Sổ từ quên, luyện bằng Nối chữ; học xong, từ vào lịch ôn như thẻ thường. Ô Học bù có nút Học tốc độ học một lượt tất cả từ của các ngày bị lỡ.
 - Hình liên tưởng: mọi từ vựng có hình ghép từ biểu tượng và một câu liên tưởng (chữ Hán kèm furigana); mọi thẻ ngữ pháp có Mẹo ghi nhớ ngắn để nhớ mẫu và phân biệt mẫu dễ nhầm.
@@ -26,4 +26,4 @@ Daruma N3: ứng dụng miễn phí học JLPT bằng tiếng Việt, tách riê
 
 Nội dung các bộ theo dàn bài Shinkanzen do nhóm tự biên soạn; chỉ dùng thứ tự bài của sách để tiện học song song.
 
-Phiên bản 3.3 · 2026-12-15
+Phiên bản 3.4 · 2026-12-19
